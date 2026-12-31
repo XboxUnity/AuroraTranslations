@@ -48,6 +48,8 @@ DEVICE_NAMES = {"CON", "PRN", "AUX", "NUL"} | {f"{kind}{n}" for kind in ("COM", 
 # As `is_version` in the tool has it (tool/core/src/version_format.rs).
 MAX_VERSION_LENGTH = 42
 VERSION_NAME = re.compile(r"[0-9]+\.[0-9]+")
+# What a link can hold as it is, which is what GitHub allows in the name of an account.
+LOGIN = re.compile(r"[A-Za-z0-9_-]+")
 STATUSES = ("new", "changed", "someoneElse")
 COUNTS = ("texts", "translated", "percent", "errors", "warnings")
 # The fields of details.json and the flag, by the names the report and the comments use.
@@ -201,6 +203,14 @@ def code(text):
     return f"`{shown(text, MAX_NAME_CHARACTERS) or ' '}`"
 
 
+def account(login):
+    """Links to who opened the issue, so that a text can be traced to them. Unlike a mention,
+    this sends them no notification."""
+    if LOGIN.fullmatch(login) is None:
+        return code(login)
+    return f"[{login}](https://github.com/{login})"
+
+
 def title_words(text):
     """For a title, which may become a commit message where "@" and "#" act."""
     return defused(re.sub(r"[^A-Za-z0-9 ._()'-]", "?", text[:MAX_TITLE_NAME_CHARACTERS]))
@@ -226,12 +236,12 @@ def status_line(report, login):
     if report["status"] == "changed":
         return (
             "It names the same translator as the published one (not verified). "
-            f"The issue was opened by {code(login)}."
+            f"The issue was opened by {account(login)}."
         )
     other = code(report["publishedTranslator"] or "")
     return (
         f"**There is already a translation in this folder by {other}, and this one names a different "
-        f"translator (not verified).** Check that {code(login)} may replace it before merging."
+        f"translator (not verified).** Check that {account(login)} may replace it before merging."
     )
 
 
@@ -250,7 +260,7 @@ def pull_text(report, number, login, changes):
         names = ", ".join(DETAIL_NAMES[name] for name in report["changedDetails"])
         details = f"- **Also changed from the published translation:** {names}\n"
     body = (
-        f"Shared in #{number} by {code(login)}. Closes #{number}\n\n"
+        f"Shared in #{number} by {account(login)}. Closes #{number}\n\n"
         f"- Language: {code(report['language'])} for Aurora `{version}`\n"
         f"- Translator: {code(report['translator'])}\n"
         f"- Folder: `{defused(f'{TRANSLATIONS}/{version}/{folder}')}`\n"

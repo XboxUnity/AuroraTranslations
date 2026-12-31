@@ -411,7 +411,7 @@ class Publish(Folders):
         self.assertEqual(self.branch_files(), [folder + "details.json", folder + "flag.png", folder + "strings.xml"])
         [pull] = self.github.pulls
         self.assertEqual((pull["head"], pull["base"]), (BRANCH, "master"))
-        for words in ("Closes #12", "`Sopor`", "new translation", "1 of 1 translated (100%)", "Approve workflows", "after each edit"):
+        for words in ("Closes #12", "by [someone](https://github.com/someone)", "`Sopor`", "new translation", "1 of 1 translated (100%)", "Approve workflows", "after each edit"):
             self.assertIn(words, pull["body"])
         [comment] = self.github.on(12)
         self.assertIn("#100", comment)
@@ -468,7 +468,7 @@ class Publish(Folders):
         self.artifact(status="changed", changedDetails=["flag", "source"])
         self.publish()
         body = self.github.pulls[0]["body"]
-        for words in ("same translator", "not verified", "`someone`", "flag", "link"):
+        for words in ("same translator", "not verified", "opened by [someone](https://github.com/someone)", "flag", "link"):
             self.assertIn(words, body)
 
     def test_changed_texts_are_shown_next_to_the_english(self):
@@ -491,6 +491,11 @@ class Publish(Folders):
         self.artifact(translation=strings_of(("Main.Open", "Oppna")))
         self.publish()
         self.assertNotIn("<table>", self.github.pulls[0]["body"])
+
+    def test_an_odd_account_name_makes_no_link(self):
+        for login in ("a](http://x)", "a/b", "", "name[bot]"):
+            self.assertNotIn("](", intake_publish.account(login).replace(login, ""))
+            self.assertTrue(intake_publish.account(login).startswith("`"))
 
     def test_another_persons_translation_is_pointed_out(self):
         self.artifact(status="someoneElse", publishedTranslator="Nils")
