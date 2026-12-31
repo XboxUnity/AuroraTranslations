@@ -41,6 +41,7 @@ import { setUpLanguageChoice } from './languageChoice';
 import { setUpPaneDivider } from './paneDivider';
 import { downloadFile } from './downloadFile';
 import { sourceZip } from './sourceZip';
+import { PageTitle } from './pageTitle';
 import { Toast } from './toast';
 import { fileBaseName } from './fileBaseName';
 import { flagFinder } from './findFlag';
@@ -103,6 +104,7 @@ export function startApp(root: HTMLElement, core: Core): void {
   const kept = find(root, '#kept');
   const notices = new Notices(root);
   const topBar = new TopBar(root, store);
+  const pageTitle = new PageTitle(store);
   setUpUnsavedNotice(root, store, notices);
   const saving = setUpSaving(root, store, confirmDialog, report, {
     summarize: (work) => summarize(core, work),
@@ -134,6 +136,7 @@ export function startApp(root: HTMLElement, core: Core): void {
     openId: () => saving.keeper.id,
     hasDocument: () => store.document !== null,
     shown: (translating) => {
+      pageTitle.shown(translating);
       if (!translating) {
         void saving.refresh();
       }
