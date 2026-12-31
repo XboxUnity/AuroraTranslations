@@ -21,7 +21,7 @@ body:
     id: file
     attributes:
       label: Translation file
-      description: Only when the translation is too long to paste. Drop the .txt file from the translation page here.
+      description: Leave this empty if you pasted your translation above. Only if the translation page said that your translation is too long to paste, it saved a .txt file in your downloads, for example sv-SE_Sopor.txt. Drop that file here.
     validations:
       required: false
       accept: ".txt"
