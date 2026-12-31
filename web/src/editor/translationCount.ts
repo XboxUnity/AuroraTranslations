@@ -1,5 +1,6 @@
 import type { TextState } from '../core/textState';
 import type { EditorContext } from '../editorContext';
+import type { EditorRow } from './editorRow';
 import type { EditorSession } from './editorSession';
 
 /**
@@ -43,21 +44,18 @@ export class TranslationCount {
     return this.#states.get(name)?.translated ?? false;
   }
 
-  total(section: string | null = null): { translated: number; texts: number } {
-    const counted = [...this.#states.values()].filter(
-      (state) => state.counted && (section === null || state.name.startsWith(`${section}.`)),
-    );
+  /** Whether the row is done. One with nothing to translate is when it is ticked. */
+  isDone(row: EditorRow): boolean {
+    if (this.isCounted(row.name)) {
+      return this.isTranslated(row.name);
+    }
+    return row.finished;
+  }
+
+  /** How much of what is to be translated is done, whatever the list shows. */
+  total(): { translated: number; texts: number } {
+    const counted = [...this.#states.values()].filter((state) => state.counted);
     return { translated: counted.filter((state) => state.translated).length, texts: counted.length };
-  }
-
-  /** The names still to do, which the page shows with their English. */
-  remaining(): string[] {
-    return [...this.#states.values()].filter((state) => state.counted && !state.translated).map((state) => state.name);
-  }
-
-  /** The names that are done, which are all the others. */
-  done(): string[] {
-    return [...this.#states.values()].filter((state) => state.translated).map((state) => state.name);
   }
 
   #count(english: [string, string][], strings: [string, string][]): void {

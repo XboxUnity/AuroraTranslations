@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EditorSession } from '../../src/editor/editorSession';
 import type { Texts } from '../../src/editor/texts';
+import { countedNames } from '../countedNames';
 
 const english: Texts = [
   ['A.1', 'Open'],
@@ -11,6 +12,7 @@ const english: Texts = [
 
 const open = () =>
   new EditorSession({
+    countedNames,
     english,
     texts: [
       ['A.1', 'Öppna'],

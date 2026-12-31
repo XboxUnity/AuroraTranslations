@@ -1,24 +1,32 @@
+import type { CountedNames } from './countedNames';
 import type { EditorRow } from './editorRow';
 import type { EditorView } from './editorView';
 import type { EnglishChange } from './englishChange';
 import type { Texts } from './texts';
 
 const SECTION_SEPARATOR = '.';
-/** English made of only these is a font size or a position. */
-const NUMBER_PATTERN = /^[0-9.,-]+$/;
 
 /** A translation being edited next to its English. */
 export class EditorModel {
   private readonly collator = new Intl.Collator();
   /** In English file order, followed by the texts without English. */
   private entries: Map<string, EditorRow>;
+  private readonly countedNames: CountedNames;
 
   /**
    * Without `finished`, a text is finished when it differs from the English.
    * With it, only the listed names are finished. `sameAsEnglish` are finished too when they are
    * the English and there is no `finished`.
    */
-  constructor(options: { english: Texts; texts: Texts; finished?: string[]; sameAsEnglish?: string[] }) {
+  constructor(options: {
+    countedNames: CountedNames;
+    english: Texts;
+    texts: Texts;
+    finished?: string[];
+    sameAsEnglish?: string[];
+  }) {
+    this.countedNames = options.countedNames;
+    const counted = this.countedNames(options.english);
     const marked = new Set(options.sameAsEnglish);
     const english = toMap(options.english, 'The English file');
     const texts = toMap(options.texts, 'The translation');
@@ -40,7 +48,7 @@ export class EditorModel {
         finished = translated !== undefined && (translated !== source || marked.has(name));
       }
       const isNew = false;
-      this.entries.set(name, createRow(name, source, text, finished, isNew));
+      this.entries.set(name, createRow(name, source, text, finished, isNew, counted));
     }
   }
 
@@ -179,6 +187,7 @@ export class EditorModel {
 
   loadEnglish(english: Texts): EnglishChange {
     const newEnglish = toMap(english, 'The English file');
+    const counted = this.countedNames(english);
     const change: EnglishChange = { added: [], dropped: [], changed: [] };
     const entries = new Map<string, EditorRow>();
 
@@ -188,7 +197,7 @@ export class EditorModel {
         change.added.push(name);
         const finished = false;
         const isNew = true;
-        entries.set(name, createRow(name, source, old?.text ?? source, finished, isNew));
+        entries.set(name, createRow(name, source, old?.text ?? source, finished, isNew, counted));
       } else if (old.english !== source) {
         change.changed.push(name);
         let text = old.text;
@@ -196,7 +205,7 @@ export class EditorModel {
           text = source;
         }
         const finished = false;
-        entries.set(name, createRow(name, source, text, finished, old.isNew));
+        entries.set(name, createRow(name, source, text, finished, old.isNew, counted));
       } else {
         entries.set(name, old);
       }
@@ -296,10 +305,10 @@ function createRow(
   text: string,
   finished: boolean,
   isNew: boolean,
+  counted: ReadonlySet<string>,
 ): EditorRow {
   const [section = name] = name.split(SECTION_SEPARATOR);
-  const nothingToTranslate =
-    english !== null && (english.trim() === '' || NUMBER_PATTERN.test(english));
+  const nothingToTranslate = english !== null && !counted.has(name);
   return { name, section, english, text, finished, nothingToTranslate, isNew };
 }
 

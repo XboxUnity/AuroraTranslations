@@ -3,6 +3,7 @@ import englishXml from '../../../translations/0.7/EN-US.xml?raw';
 import { EditorModel } from '../../src/editor/editorModel';
 import type { EditorView } from '../../src/editor/editorView';
 import type { Texts } from '../../src/editor/texts';
+import { countedNames } from '../countedNames';
 
 const english: Texts = [
   ['Menu.Open', 'Open'],
@@ -29,7 +30,7 @@ const everything: EditorView = {
   descending: false,
 };
 
-const open = (finished?: string[]) => new EditorModel({ english, texts, finished });
+const open = (finished?: string[]) => new EditorModel({ countedNames, english, texts, finished });
 const names = (model: EditorModel, view: Partial<EditorView> = {}) =>
   model.rows({ ...everything, ...view }).map((row) => row.name);
 
@@ -71,8 +72,8 @@ describe('opening a translation', () => {
       ['Menu.Open', 'a'],
       ['Menu.Open', 'b'],
     ];
-    expect(() => new EditorModel({ english, texts: twice })).toThrow('Menu.Open');
-    expect(() => new EditorModel({ english: twice, texts: [] })).toThrow('Menu.Open');
+    expect(() => new EditorModel({ countedNames, english, texts: twice })).toThrow('Menu.Open');
+    expect(() => new EditorModel({ countedNames, english: twice, texts: [] })).toThrow('Menu.Open');
   });
 
   it('does not change the arrays it was given', () => {
@@ -99,7 +100,7 @@ describe('rows with nothing to translate', () => {
   });
 
   it('starts an English text finished when the details list it', () => {
-    const model = new EditorModel({ english, texts, sameAsEnglish: ['Menu.Close', 'Dialog.Open'] });
+    const model = new EditorModel({ countedNames, english, texts, sameAsEnglish: ['Menu.Close', 'Dialog.Open'] });
     expect(model.row('Menu.Close').finished).toBe(true);
     // Not in the translation, so there is nothing to mark.
     expect(model.row('Dialog.Open').finished).toBe(false);
@@ -116,6 +117,7 @@ describe('rows with nothing to translate', () => {
 describe('empty English', () => {
   const blank = () =>
     new EditorModel({
+      countedNames,
       english: [
         ['A.Empty', ''],
         ['A.Space', ' \n\t'],
@@ -152,7 +154,7 @@ describe('empty English', () => {
 
 describe('texts without English', () => {
   it('are shown', () => {
-    const model = new EditorModel({ english: [['A.Word', 'Word']], texts: [['B.Old', 'Gammal']] });
+    const model = new EditorModel({ countedNames, english: [['A.Word', 'Word']], texts: [['B.Old', 'Gammal']] });
     expect(names(model)).toEqual(['A.Word', 'B.Old']);
     expect(model.sections()).toEqual(['A', 'B']);
   });
@@ -251,6 +253,7 @@ describe('the view', () => {
 
   it('sorts texts by language rules', () => {
     const model = new EditorModel({
+      countedNames,
       english: [
         ['A.1', 'x'],
         ['A.2', 'y'],
@@ -342,12 +345,12 @@ function parseStrings(xml: string): Texts {
 }
 
 describe('the real English file', () => {
-  it('has 1129 of 2633 texts to translate', () => {
+  it('has 1098 of 2633 texts to translate', () => {
     const real = parseStrings(englishXml);
     expect(real).toHaveLength(2633);
-    const model = new EditorModel({ english: real, texts: real });
+    const model = new EditorModel({ countedNames, english: real, texts: real });
     expect(model.finishedNames()).toEqual([]);
-    expect(model.rows(everything)).toHaveLength(1129);
+    expect(model.rows(everything)).toHaveLength(1098);
   });
 });
 
@@ -355,7 +358,7 @@ describe('speed', () => {
   it('filters, searches and sorts the real English file in under 50 ms', () => {
     const real = parseStrings(englishXml);
     expect(real).toHaveLength(2633);
-    const model = new EditorModel({ english: real, texts: real });
+    const model = new EditorModel({ countedNames, english: real, texts: real });
     const limitMs = 50;
     const start = performance.now();
     const rows = model.rows({ ...everything, search: 'e', showHidden: true, sortBy: 'english' });
@@ -368,6 +371,7 @@ describe('speed', () => {
 describe('filling the same English', () => {
   const repeated = (finished: string[]) =>
     new EditorModel({
+      countedNames,
       english: [
         ['A.1', 'Open'],
         ['A.2', 'Open'],
@@ -416,6 +420,7 @@ describe('filling the same English', () => {
 describe('marking in the list and for the same English', () => {
   const model = () =>
     new EditorModel({
+      countedNames,
       english: [
         ['A.one', 'System'],
         ['A.two', 'System'],
@@ -456,6 +461,7 @@ describe('marking in the list and for the same English', () => {
 describe('replacing a part of translations', () => {
   const model = () =>
     new EditorModel({
+      countedNames,
       english: [
         ['A.Text', 'Open the disc'],
         ['B.Text', 'Disc'],

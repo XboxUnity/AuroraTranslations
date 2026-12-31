@@ -50,6 +50,8 @@ test('shows each placeholder as a button, inserts it at the cursor and says whic
 });
 
 test('shows only the notes that apply to the text', async ({ page }) => {
+  // It has no words, so it is listed with the other values only.
+  await fromMenu(page, 'More', 'Show other values');
   await choose(page, PERCENT);
   await expect(help(page)).toContainText('This shows one % sign. Keep both.');
   await expect(help(page)).not.toContainText('list');

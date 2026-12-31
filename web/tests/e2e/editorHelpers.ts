@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type { Source } from '../../src/core/source';
 import { EditorModel } from '../../src/editor/editorModel';
-import { fakeCore } from '../fakeCore';
+import { countedNames } from '../countedNames';
 import { choose, completeSource, englishTexts, packFile } from './files';
 import { newTranslation } from './starting';
 
@@ -11,26 +11,14 @@ export async function translatableNames(): Promise<string[]> {
   const english = await englishTexts();
   const showHidden = false;
   const descending = false;
-  return new EditorModel({ english, texts: english })
+  return new EditorModel({ countedNames, english, texts: english })
     .rows({ section: null, search: '', only: null, showHidden, sortBy: 'file', descending })
     .map((row) => row.name);
 }
 
-/** The names of the texts that are counted, which leaves out some that have a row. */
-export async function countedNames(): Promise<string[]> {
-  const english = await englishTexts();
-  const counted = new Set(
-    fakeCore
-      .textStates(english, english, [], [])
-      .filter((state) => state.counted)
-      .map((state) => state.name),
-  );
-  return (await translatableNames()).filter((name) => counted.has(name));
-}
-
 /** The progress line when `done` of the counted texts are translated. */
 export async function progressLine(done: number): Promise<string> {
-  const all = (await countedNames()).length;
+  const all = (await translatableNames()).length;
   return `${Math.floor((done * 100) / all)}%, ${(all - done).toLocaleString('en-US')} left`;
 }
 

@@ -72,6 +72,13 @@ export class EditorPanel implements EditorHandle {
     this.#context = context;
     element.innerHTML = editorLayout;
     this.#session = new EditorSession({
+      countedNames: (english) =>
+        new Set(
+          context
+            .textStates(english, [], [], [])
+            .filter((state) => state.counted)
+            .map((state) => state.name),
+        ),
       english: context.english,
       texts: context.source.strings,
       finished: context.finished,
@@ -190,7 +197,9 @@ export class EditorPanel implements EditorHandle {
 
   toggleOtherValues(): boolean {
     this.#view.showHidden = !this.#view.showHidden;
-    this.#refresh();
+    this.#showSections();
+    // The filters are about what is shown, so theirs is made anew.
+    this.#choose(this.#filter);
     return this.#view.showHidden;
   }
 
@@ -214,6 +223,7 @@ export class EditorPanel implements EditorHandle {
       this.#filter = 'all';
       if (this.#session.model.row(name).nothingToTranslate) {
         this.#view.showHidden = true;
+        this.#showSections();
       }
       this.#showControls();
       this.#refresh();
@@ -250,10 +260,10 @@ export class EditorPanel implements EditorHandle {
         this.#view.only = null;
         break;
       case 'todo':
-        this.#view.only = new Set(this.#count.remaining());
+        this.#view.only = this.#namesOf(this.#listable().filter((row) => !this.#count.isDone(row)));
         break;
       case 'finished':
-        this.#view.only = new Set(this.#count.done());
+        this.#view.only = this.#namesOf(this.#listable().filter((row) => this.#count.isDone(row)));
         break;
       case 'problems':
         this.#view.only = new Set(this.#problems.keys());
@@ -261,6 +271,16 @@ export class EditorPanel implements EditorHandle {
     }
     this.#replaceBar.searchOn();
     this.#refresh();
+  }
+
+  /** Every row the list has without a filter, a section or a search. The numbers are about these. */
+  #listable(): EditorRow[] {
+    const everything: EditorView = { ...this.#view, section: null, search: '', only: null, sortBy: 'file' };
+    return this.#session.model.rows(everything).filter((row) => !this.#sizes.textOf.has(row.name));
+  }
+
+  #namesOf(rows: EditorRow[]): Set<string> {
+    return new Set(rows.map((row) => row.name));
   }
 
   /** Whether the page shows the list or the chosen text, when there is room for one only. */
@@ -275,11 +295,12 @@ export class EditorPanel implements EditorHandle {
   }
 
   #showCounts(): void {
-    const { translated, texts } = this.#count.total();
+    const rows = this.#listable();
+    const finished = rows.filter((row) => this.#count.isDone(row)).length;
     const numbers: Record<Filter, number> = {
-      all: texts,
-      todo: texts - translated,
-      finished: translated,
+      all: rows.length,
+      todo: rows.length - finished,
+      finished,
       problems: this.#problems.size + this.#generalProblems,
     };
     for (const button of this.#root.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
@@ -876,7 +897,7 @@ export class EditorPanel implements EditorHandle {
     return this.#session.model.row(name);
   }
 
-  /** The rows shown that have something to translate, which the filter counts are about. */
+  /** The rows shown that have something to translate. Changes to several at once are about these. */
   #choosable(): string[] {
     return this.#order.filter((name) => this.#count.isCounted(name));
   }
@@ -913,6 +934,9 @@ export class EditorPanel implements EditorHandle {
     const all = this.#button('choose-all');
     const choosable = this.#choosable().length;
     all.textContent = `Choose all ${grouped(choosable)} shown`;
+    if (choosable < this.#order.length) {
+      all.textContent = `Choose the ${grouped(choosable)} to translate`;
+    }
     all.disabled = choosable === 0;
     this.#replaceBar.update();
     this.#showSameForAll(row);
@@ -1012,9 +1036,11 @@ export class EditorPanel implements EditorHandle {
       element.textContent = label;
       return element;
     };
+    const listable = this.#listable();
     const counted = (section: string | null) => {
-      const { translated, texts } = this.#count.total(section);
-      return `${grouped(translated)} of ${grouped(texts)}`;
+      const rows = listable.filter((row) => section === null || row.section === section);
+      const finished = rows.filter((row) => this.#count.isDone(row));
+      return `${grouped(finished.length)} of ${grouped(rows.length)}`;
     };
     select.replaceChildren(
       option('', `All sections (${counted(null)})`),
@@ -1031,9 +1057,9 @@ export class EditorPanel implements EditorHandle {
     const { only } = this.#view;
     let gone: string[] = [];
     if (only !== null && this.#filter === 'todo') {
-      gone = names.filter((name) => this.#count.isTranslated(name));
+      gone = names.filter((name) => this.#count.isDone(this.#session.model.row(name)));
     } else if (only !== null && this.#filter === 'finished') {
-      gone = names.filter((name) => !this.#count.isTranslated(name));
+      gone = names.filter((name) => !this.#count.isDone(this.#session.model.row(name)));
     }
     if (only !== null && gone.length > 0) {
       for (const name of gone) {

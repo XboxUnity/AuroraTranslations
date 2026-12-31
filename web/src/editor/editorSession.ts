@@ -1,5 +1,6 @@
 import { VERSION_TEXT } from '../versionTextName';
 import { versionText } from '../versions';
+import type { CountedNames } from './countedNames';
 import { EditorModel } from './editorModel';
 import type { EnglishPreview } from './englishPreview';
 import type { SessionState } from './sessionState';
@@ -8,20 +9,28 @@ import type { UndoResult } from './undoResult';
 import type { UndoStep } from './undoStep';
 import { undoneState } from './undoneState';
 
-
 /** The model of one open translation, with what it takes to undo and to load newer English. */
 export class EditorSession {
   #model: EditorModel;
+  #countedNames: CountedNames;
   #english: Texts;
   #present: Set<string>;
   #newNames = new Set<string>();
   #step: UndoStep | null = null;
 
   /** `finished` is `null` when no marks were kept, and they are worked out from the texts. */
-  constructor(options: { english: Texts; texts: Texts; finished: string[] | null; sameAsEnglish?: string[] }) {
+  constructor(options: {
+    countedNames: CountedNames;
+    english: Texts;
+    texts: Texts;
+    finished: string[] | null;
+    sameAsEnglish?: string[];
+  }) {
+    this.#countedNames = options.countedNames;
     this.#english = options.english;
     this.#present = new Set(options.texts.map(([name]) => name));
     this.#model = new EditorModel({
+      countedNames: options.countedNames,
       english: options.english,
       texts: options.texts,
       finished: options.finished ?? undefined,
@@ -154,7 +163,7 @@ export class EditorSession {
   }
 
   #build(english: Texts, texts: Texts, finished: string[]): EditorModel {
-    return new EditorModel({ english, texts, finished });
+    return new EditorModel({ countedNames: this.#countedNames, english, texts, finished });
   }
 
   #state(): SessionState {

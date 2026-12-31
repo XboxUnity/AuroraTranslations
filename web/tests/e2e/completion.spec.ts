@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openWith, progress, row, startNew, textBox, countedNames } from './editorHelpers';
+import { openWith, progress, row, startNew, textBox, translatableNames } from './editorHelpers';
 import { choose, completeSource, downloadFrom, packFile } from './files';
 import { startWithFakeCore } from './startWithFakeCore';
 
@@ -29,7 +29,7 @@ async function savedMarks(page: Page): Promise<unknown> {
 }
 
 test('counts what is marked finished, lists what is left and marks what is the same in the language', async ({ page }) => {
-  const names = await countedNames();
+  const names = await translatableNames();
   const [first = '', second = '', third = ''] = names;
   const all = names.length;
   await startWithFakeCore(page);
@@ -68,7 +68,7 @@ test('counts what is marked finished, lists what is left and marks what is the s
 });
 
 test('leaves what is usually kept in English to do, and shows the percent of each published one', async ({ page }) => {
-  const names = await countedNames();
+  const names = await translatableNames();
   const [first = ''] = names;
   const details = { language: 'Swedish', displayName: 'svenska', code: 'sv-SE', translator: 'Sopor', version: '0.7' };
   const translations = [{ version: '0.7', folder: 'sv-SE_Sopor', file: 'sv-SE_Sopor.xzp', details, texts: 1000, translated: 999 }];
@@ -87,7 +87,7 @@ test('leaves what is usually kept in English to do, and shows the percent of eac
 });
 
 test('opened files of a published translation take its marks', async ({ page }) => {
-  const names = await countedNames();
+  const names = await translatableNames();
   const [first = ''] = names;
   const source = await completeSource();
   const details = { ...source.details, sameAsEnglish: [first] };
@@ -103,7 +103,7 @@ test('opened files of a published translation take its marks', async ({ page }) 
 });
 
 test('a click that is under way when the list arrives still selects its row', async ({ page }) => {
-  const names = await countedNames();
+  const names = await translatableNames();
   const [first = '', second = ''] = names;
   const source = await completeSource();
   const details = { ...source.details, sameAsEnglish: [first] };

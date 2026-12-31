@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { countedNames, openWith, progress, row, startNew, textBox, translatableNames } from './editorHelpers';
+import { openWith, progress, row, startNew, textBox, translatableNames } from './editorHelpers';
 import { englishTexts } from './files';
 import { startWithFakeCore } from './startWithFakeCore';
 
@@ -31,19 +31,52 @@ async function selectBySearch(page: Page, name: string): Promise<void> {
 
 test('chooses only the rows with something to translate, never more than All counts', async ({ page }) => {
   await startNew(page);
-  const all = (await countedNames()).length.toLocaleString('en-US');
+  const all = (await translatableNames()).length.toLocaleString('en-US');
   const filter = page.getByRole('button', { name: /^All / });
   await expect(filter).toHaveText(`All ${all}`);
   // With the other values shown too, and without them.
-  for (const showOthers of [false, true]) {
+  for (const [showOthers, label] of [
+    [false, `Choose all ${all} shown`],
+    [true, `Choose the ${all} to translate`],
+  ] as const) {
     if (showOthers) {
       await page.getByRole('button', { name: 'More', exact: true }).click();
       await page.locator('#other-values').click();
     }
-    await row(page, (await countedNames())[0] ?? '').click();
-    await page.getByRole('button', { name: `Choose all ${all} shown` }).click();
+    await row(page, (await translatableNames())[0] ?? '').click();
+    await page.getByRole('button', { name: label }).click();
     await expect(page.getByText(`${all} texts chosen`)).toBeVisible();
   }
+});
+
+test('counts the rows that are shown, with the other values and without', async ({ page }) => {
+  await startNew(page);
+  const number = async (filter: string) =>
+    Number((await page.locator(`button[data-filter="${filter}"] [data-count]`).textContent())?.replaceAll(',', ''));
+  const rows = async () => Number(await page.getByRole('grid', { name: 'Texts' }).getAttribute('aria-rowcount')) - 1;
+  const others = async () => {
+    await page.getByRole('button', { name: 'More', exact: true }).click();
+    await page.locator('#other-values').click();
+  };
+  const before = await number('all');
+  const left = await progress(page).textContent();
+  expect(await rows()).toBe(before);
+  await others();
+  expect(await number('all')).toBeGreaterThan(before);
+  // What is left to translate is the same, whatever the list shows.
+  await expect(progress(page)).toHaveText(left ?? '');
+  await page.locator('.editor-row .editor-status').first().click();
+  expect((await number('todo')) + (await number('finished'))).toBe(await number('all'));
+  for (const filter of ['todo', 'finished', 'all']) {
+    await page.locator(`button[data-filter="${filter}"]`).click();
+    expect(await rows()).toBe(await number(filter));
+  }
+  const total = (await number('all')).toLocaleString('en-US');
+  await expect(page.locator('[data-part="section"] option').first()).toHaveText(`All sections (1 of ${total})`);
+  await page.locator('button[data-filter="todo"]').click();
+  await others();
+  expect(await number('all')).toBe(before);
+  expect(await rows()).toBe(await number('todo'));
 });
 
 test('fills the same English, leaves other translations alone, and can be undone', async ({ page }) => {
@@ -120,7 +153,7 @@ test('lists what replacing will change, and afterwards what it changed', async (
     [second, 'Stäng skivan'],
     [third, 'Något annat'],
   ]);
-  await row(page, (await countedNames())[0] ?? '').click();
+  await row(page, (await translatableNames())[0] ?? '').click();
   await page.getByRole('button', { name: 'Find and replace' }).click();
   const bar = page.getByRole('group', { name: 'Find and replace' });
   const rows = page.locator('.editor-row');

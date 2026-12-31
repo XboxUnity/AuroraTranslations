@@ -7,7 +7,7 @@ export interface EditorRow {
   english: string | null;
   text: string;
   finished: boolean;
-  /** The English is empty, blank, or a number such as a font size or a position. */
+  /** The English is empty, or has only numbers, signs and placeholders. Such a text is not counted. */
   nothingToTranslate: boolean;
   /** Added by loading a newer English file. */
   isNew: boolean;
