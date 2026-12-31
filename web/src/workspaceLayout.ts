@@ -97,7 +97,11 @@ export const workspaceLayout = `
           <label>Translator <input name="translator" /></label>
           <label>Language (in English) <input name="language" /></label>
           <label>Language's own name <input name="displayName" /></label>
-          <label>Name shown in Aurora (optional) <input name="credit" /></label>
+          <div class="field">
+            <label for="credit">Name shown in Aurora (optional)</label>
+            <input name="credit" id="credit" aria-describedby="credit-hint" />
+            <p id="credit-hint" class="hint">Leave empty to use the name under Translator.</p>
+          </div>
           <label>Aurora version <input name="version" readonly /></label>
           <label>Link (optional) <input name="source" type="url" /></label>
           <label>Folder name <input name="folder" spellcheck="false" /></label>

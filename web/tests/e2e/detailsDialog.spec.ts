@@ -48,3 +48,12 @@ test('a click outside closes the details and keeps what was typed', async ({ pag
   await openDetails(page);
   await expect(translator).toHaveValue('Nils');
 });
+
+test('an empty name for Aurora shows the translator that is used instead', async ({ page }) => {
+  await openDetails(page);
+  const credit = page.getByLabel('Name shown in Aurora (optional)');
+  await page.getByLabel('Translator', { exact: true }).fill('Göran');
+  await expect(credit).toHaveValue('');
+  await expect(credit).toHaveAttribute('placeholder', 'Göran');
+  await expect(credit).toHaveAccessibleDescription('Leave empty to use the name under Translator.');
+});

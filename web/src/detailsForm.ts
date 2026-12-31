@@ -29,6 +29,7 @@ export function setUpDetailsForm(form: HTMLFormElement, store: PageStore): void 
           field.value = value;
         }
       }
+      input(form, 'credit').placeholder = details.translator;
     }
     if (folder.value !== store.folder) {
       folder.value = store.folder;
