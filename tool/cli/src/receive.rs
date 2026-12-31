@@ -383,8 +383,7 @@ fn write(folder: &Path, source: &Source, published: Option<Strings>) -> Result<(
         .map_err(|error| format!("{DETAILS_FILE}: cannot be written ({error})"))?;
     details.push(b'\n');
 
-    let strings = xml::write(&strings).replace('\n', "\r\n");
-    output::write(&folder.join(STRINGS_FILE), strings.as_bytes())?;
+    output::write(&folder.join(STRINGS_FILE), xml::write(&strings).as_bytes())?;
     output::write(&folder.join(DETAILS_FILE), &details)?;
     // A file without a picture would only look like a flag.
     if source.flag.is_empty() {

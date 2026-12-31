@@ -614,10 +614,25 @@ fn receive_writes_a_new_translation() {
     assert_eq!(report["counts"]["errors"], 0);
     let strings = folder.read(&format!("{SOPOR}/strings.xml"));
     assert!(
-        strings.contains("\u{d6}ppna") && strings.contains("\r\n"),
+        strings.contains("\u{d6}ppna") && !strings.contains('\r'),
         "{strings:?}"
     );
     succeeded(&folder.run(&["check", SOPOR]));
+}
+
+#[test]
+fn receive_leaves_the_file_of_an_unchanged_translation_as_it_is() {
+    let folder = with_english();
+    let text = shared(&shared_source("Sopor"), "sv-SE_Sopor");
+    let file = format!("{SOPOR}/strings.xml");
+    receive(&folder, &text);
+    let published = folder.read(&file);
+
+    let (code, report) = receive(&folder, &text);
+
+    assert_eq!(code, 0, "{report}");
+    assert_eq!(report["counts"]["changed"], 0);
+    assert_eq!(folder.read(&file), published);
 }
 
 #[test]
