@@ -7,6 +7,7 @@ The tool is taken from AURORA_LANG, or else from tool/target/debug.
 
 import base64
 import hashlib
+import html
 import io
 import json
 import os
@@ -21,6 +22,7 @@ import zlib
 from pathlib import Path
 
 import intake_common
+import intake_changes
 import intake_publish
 import intake_read
 
@@ -86,8 +88,8 @@ def body_of(block):
 
 def strings_of(*texts):
     """A strings.xml as the tool writes it."""
-    rows = "".join(f'<data name="{name}"><value>{value}</value></data>\r\n' for name, value in texts)
-    return f"<root>\r\n{rows}</root>\r\n".encode()
+    rows = "".join(f'<data name="{name}"><value>{value}</value></data>\n' for name, value in texts)
+    return f"<root>\n{rows}</root>\n".encode()
 
 
 def details_of(**changes):
@@ -102,6 +104,50 @@ class Versions(unittest.TestCase):
             self.assertTrue(intake_publish.is_version(version), repr(version))
         for other in examples["others"]:
             self.assertFalse(intake_publish.is_version(other), repr(other))
+
+
+class Changes(unittest.TestCase):
+    def table(self, before, now):
+        return intake_changes.changes_table({"A": "English"}, {"A": before}, {"A": now}, "Swedish")
+
+    def test_a_text_cannot_act_on_github(self):
+        text = (
+            "@someone fixes #5 GH-6 https://github.com/a/b/issues/8 www.example.org a@example.org\n\n"
+            "</code></table><img src=x> ![a](http://x) `code` **bold** | &amp;"
+        )
+        table = self.table("x", text)
+        self.assertIsNone(re.search(r"(?i)[@`!]|#\d|gh-\d|://|www\.|<img|\*", table), table)
+        self.assertEqual(table.count("</table>"), 1)
+        # A blank line would end the table.
+        self.assertNotIn("\n\n", table[table.index("<table>") : table.index("</table>")])
+        cells = re.findall(r"<code>(.*?)</code>", table)
+        self.assertEqual(html.unescape(cells[-1].replace("<br>", "\n")), text)
+
+    def test_what_cannot_be_seen_is_named(self):
+        self.assertIn("U&#x2b;202E", self.table("x", "a\u202eb"))
+        self.assertIn("empty", self.table("x", ""))
+        self.assertIn("only spaces", self.table("x", " "))
+
+    def test_a_change_of_only_the_line_endings_or_codes_is_none(self):
+        before = intake_changes.texts_of(b'<data name="A"><value>a&#10;b\r\nc &amp;lt;</value></data>\r\n')
+        now = intake_changes.texts_of(b'<data name="A"><value>a\nb\nc &amp;lt;</value></data>\n')
+        self.assertEqual(now, {"A": "a\nb\nc &lt;"})
+        self.assertEqual(intake_changes.changes_table({}, before, now, "Swedish"), "")
+
+    def test_what_does_not_fit_is_counted(self):
+        names = [f"N{number}" for number in range(1000)]
+        table = intake_changes.changes_table({}, dict.fromkeys(names, "x"), dict.fromkeys(names, "\u202e" * 200), "Swedish")
+        rows = table.count("<tr><td>")
+        self.assertGreater(rows, 0)
+        self.assertLess(len(table), 50_000)
+        self.assertIn(f"**{1000 - rows:,} more did not fit here.**", table)
+        self.assertIn("3,500 more characters", self.table("x", "y" * 5000))
+        self.assertNotIn("<table>", self.table("\u202d" * 5000, "\u202e" * 5000))
+
+    def test_every_text_of_the_repository_is_found(self):
+        for path in (REPOSITORY / "translations").glob("*/*/strings.xml"):
+            parsed = intake_changes.english_texts(path)
+            self.assertEqual(intake_changes.texts_of(path.read_bytes()), parsed, path)
 
 
 class Answer(io.BytesIO):
@@ -424,6 +470,27 @@ class Publish(Folders):
         body = self.github.pulls[0]["body"]
         for words in ("same translator", "not verified", "`someone`", "flag", "link"):
             self.assertIn(words, body)
+
+    def test_changed_texts_are_shown_next_to_the_english(self):
+        details = ("details.json", details_of())
+        self.publish_on_master(("strings.xml", strings_of(("Main.Open", "Oppna"), ("Main.Same", "x"))), details, ("flag.png", PNG))
+        for now in ("Visa &lt;b&gt;\nrad", "Visa igen"):
+            self.artifact(translation=strings_of(("Main.Open", now), ("Main.Same", "x")), status="changed")
+            self.publish()
+        body = self.github.pulls[0]["body"]
+        self.assertIn("1 changed text\n", body)
+        self.assertIn("you speak `Swedish`", body)
+        self.assertIn(
+            "<tr><td><code>Open</code><br><sub><code>Main&#x2e;Open</code></sub></td>"
+            '<td dir="auto"><code>Oppna</code></td><td dir="auto"><code>Visa igen</code></td></tr>',
+            body,
+        )
+        self.assertNotIn("Same", body)
+
+    def test_a_first_upload_shows_no_table(self):
+        self.artifact(translation=strings_of(("Main.Open", "Oppna")))
+        self.publish()
+        self.assertNotIn("<table>", self.github.pulls[0]["body"])
 
     def test_another_persons_translation_is_pointed_out(self):
         self.artifact(status="someoneElse", publishedTranslator="Nils")

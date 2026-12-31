@@ -17,6 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from intake_changes import changes_table, english_texts, texts_of
 from intake_common import (
     FILE_LIMITS,
     FILES_FOLDER,
@@ -67,10 +68,6 @@ REFERENCES = (
     (re.compile(r"(?i)/(issues|pull)/(?=[0-9])"), r"/\1/ "),
 )
 MAX_LISTED_TEXTS = 10
-# How xml::write lays out one text.
-TEXT_START = b'<data name="'
-NAME_END = b'"><value>'
-TEXT_END = b"</value></data>"
 APPROVE = 'select "Approve workflows to run"'
 
 
@@ -238,7 +235,7 @@ def status_line(report, login):
     )
 
 
-def pull_text(report, number, login):
+def pull_text(report, number, login, changes):
     version, folder = report["version"], report["folder"]
     counts = report["counts"]
     title = (
@@ -260,7 +257,7 @@ def pull_text(report, number, login):
         f"- Texts: {texts}\n"
         f"{details}"
         f"- Warnings: {counts['warnings']}\n\n"
-        f"{status_line(report, login)}\n\n{message_block(report)}\n"
+        f"{status_line(report, login)}\n\n{changes}{message_block(report)}\n"
         "The check named `validate` does not start on its own for a pull request that a workflow "
         f"opened: {APPROVE} below (this needs write access), also after each edit of the issue.\n"
     )
@@ -304,15 +301,6 @@ def read_translation(folder):
     return {path.name: path.read_bytes() for path in paths}
 
 
-def texts_of(strings):
-    """The texts of a strings.xml by name, taken apart as text and not as XML."""
-    texts = {}
-    for chunk in strings.replace(b"\r\n", b"\n").split(TEXT_START)[1:]:
-        name, _, rest = chunk.partition(NAME_END)
-        texts[name.decode("utf-8", errors="replace")] = rest.partition(TEXT_END)[0]
-    return texts
-
-
 def changed_details(before, after):
     try:
         old, new = json.loads(before["details.json"]), json.loads(after["details.json"])
@@ -346,6 +334,21 @@ def summary(before, after, earlier_path, path):
         listed = [shown(name, MAX_NAME_CHARACTERS) for name in names[:MAX_LISTED_TEXTS]]
         text += "\n" + code_block(listed)
     return text
+
+
+def published_changes(checkout, report, files):
+    """The changed texts of a translation that is already published."""
+    version_folder = checkout / TRANSLATIONS / report["version"]
+    check_target(checkout, report["version"], report["folder"])
+    published = read_translation(version_folder / report["folder"])
+    if not published:
+        return ""
+    return changes_table(
+        english_texts(version_folder / ENGLISH_FILE),
+        texts_of(published["strings.xml"]),
+        texts_of(files["strings.xml"]),
+        code(report["language"]),
+    )
 
 
 def commit_translation(git, number, report, files):
@@ -453,6 +456,8 @@ def publish(github, git, event, artifact):
         return
 
     print("Step 2/3: committing the translation", flush=True)
+    # Before the branch is checked out, so that it is compared with what is published now.
+    table = published_changes(git.folder, report, files)
     outcome, changes = commit_translation(git, number, report, files)
     if outcome == "published":
         still = ""
@@ -468,7 +473,7 @@ def publish(github, git, event, artifact):
         return
 
     print("Step 3/3: opening or updating the pull request", flush=True)
-    title, body = pull_text(report, number, issue["user"]["login"])
+    title, body = pull_text(report, number, issue["user"]["login"], table)
     if pull is None:
         pull = github.create_pull(branch, event["repository"]["default_branch"], title, body)
     else:

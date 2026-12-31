@@ -7,9 +7,9 @@ TEMPLATE_LABEL = "translation"
 REPORT_FILE = "report.json"
 FILES_FOLDER = "files"
 KIB = 1024
-# The most each file of a translation can be.
 # Aurora 0.1 and 0.2 show no flags, so a translation for them may have none.
 OPTIONAL_FILES = {"flag.png"}
+# The most each file of a translation can be.
 FILE_LIMITS = {"strings.xml": 8 * KIB * KIB, "details.json": 512 * KIB, "flag.png": 64 * KIB}
 HIDDEN_CHARACTER = "?"
 # The line and paragraph separators, the bidirectional controls and the mark that ends code.

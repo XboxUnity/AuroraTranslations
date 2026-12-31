@@ -167,7 +167,7 @@ Some translations have a text that needs someone who speaks the language. They a
 
 1. The issue is read and checked, and becomes a pull request.
 2. On the pull request, select "Approve workflows to run". GitHub asks for this again after every edit.
-3. Look at the flag and the changed texts, and at who sent it. Anyone can type any translator's name, so compare the GitHub account when a published translation is changed.
+3. Look at the flag and at who sent it. When a published translation is changed, the pull request shows each changed text next to the English, so ask someone who speaks the language to compare them. Anyone can type any translator's name, so compare the GitHub account when a published translation is changed.
 4. Merge it. The packs and the lists are published within minutes.
 
 Two issues for the same translation give two pull requests. After one is merged, the other needs its translator to share again.
