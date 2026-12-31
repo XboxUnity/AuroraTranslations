@@ -363,12 +363,12 @@ function parseStrings(xml: string): Texts {
 }
 
 describe('the real English file', () => {
-  it('has 1098 of 2633 texts to translate', () => {
+  it('has 1103 of 2633 texts to translate', () => {
     const real = parseStrings(englishXml);
     expect(real).toHaveLength(2633);
     const model = new EditorModel({ countedNames, english: real, texts: real });
     expect(model.finishedNames()).toEqual([]);
-    expect(model.rows(everything)).toHaveLength(1098);
+    expect(model.rows(everything)).toHaveLength(1103);
   });
 });
 

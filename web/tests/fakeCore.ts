@@ -293,7 +293,7 @@ export const fakeCore: Core = {
     const texts = new Map(strings);
     return english.map(([name, original]) => {
       const words = original.replace(/%(\d+\$)?[-+#0]*[\d.]*[a-zA-Z]|\$[A-Z0-9_]+/g, ' ');
-      const counted = name !== VERSION_TEXT && (words.match(/\p{L}+/gu) ?? []).some((word) => word !== 'px');
+      const counted = name !== VERSION_TEXT && /\p{L}/u.test(words);
       const text = texts.get(name);
       const same = text === original;
       const shown = text !== undefined && text.trim() !== '';

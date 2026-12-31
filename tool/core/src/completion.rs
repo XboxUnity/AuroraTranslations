@@ -12,13 +12,11 @@ pub use crate::text_state::TextState;
 /// The fewest published translations of a version that can tell what is usually left as the
 /// English.
 pub const MIN_PUBLISHED_FOR_USUAL: usize = 5;
-/// Units written with a number, which are no words to translate.
-const UNITS: [&str; 1] = ["px"];
 /// What starts a name that Aurora replaces, such as `$VERSION`.
 const NAME_SIGN: char = '$';
 
 /// Whether there is something to translate in the English text `original` called `name`: a
-/// letter is left without its placeholders, `$NAMES` and units. The version text never counts.
+/// letter is left without its placeholders and `$NAMES`. The version text never counts.
 pub fn is_counted(name: &str, original: &str) -> bool {
     if name == VERSION_TEXT {
         return false;
@@ -39,8 +37,7 @@ pub fn is_counted(name: &str, original: &str) -> bool {
     let before_first = parts.next().unwrap_or_default();
     std::iter::once(before_first)
         .chain(parts.map(|part| part.trim_start_matches(is_name_part)))
-        .flat_map(|part| part.split(|character: char| !character.is_alphabetic()))
-        .any(|word| !word.is_empty() && !UNITS.contains(&word))
+        .any(|part| part.contains(char::is_alphabetic))
 }
 
 /// Whether two texts are the same, however their lines end.

@@ -31,19 +31,18 @@ fn measure(translation: &[(&str, &str)], marked: &[&str], usual: &[&str]) -> (us
 
 #[test]
 fn only_texts_with_words_count() {
-    for text in [
-        "???",
-        "0px",
-        "%1$dpx",
-        "%1$s [%2$s]",
-        "$VERSION ($SIZE)",
-        "100%%",
-        "",
-        "12",
-    ] {
+    for text in ["???", "%1$s [%2$s]", "$VERSION ($SIZE)", "100%%", "", "12"] {
         assert!(!completion::is_counted(OPEN, text), "{text}");
     }
-    for text in ["OK", "Min Size 250px", "%1$s by %2$s", "$MAJOR r$REV", "Ja"] {
+    for text in [
+        "OK",
+        "0px",
+        "%1$dpx",
+        "Min Size 250px",
+        "%1$s by %2$s",
+        "$MAJOR r$REV",
+        "Ja",
+    ] {
         assert!(completion::is_counted(OPEN, text), "{text}");
     }
     assert!(!completion::is_counted(VERSION_TEXT, "Beta"));
