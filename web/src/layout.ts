@@ -11,6 +11,7 @@ ${workspaceLayout}
 ${dialogsLayout}
 <div id="toast">
   <p id="status" role="status" aria-live="polite"></p>
+  <button type="button" class="link" id="toast-action" hidden></button>
   <button type="button" class="plain icon" id="toast-close" aria-label="Close this message">&times;</button>
 </div>
 `;

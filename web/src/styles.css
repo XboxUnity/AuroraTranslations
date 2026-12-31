@@ -671,6 +671,11 @@ dialog form > :is(h2, p):first-child,
   color: var(--error);
   font-weight: 600;
 }
+#toast button.link {
+  flex: none;
+  min-height: 44px;
+  font-weight: 600;
+}
 #status {
   flex: 1;
   max-height: 30vh;

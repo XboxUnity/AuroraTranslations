@@ -5,6 +5,7 @@ import { find } from './find';
 import { offerLanguages } from './languageChoice';
 import { languageWithCode, loadsConsoleLanguagesOnly } from './languageList';
 import { loadFile, loadParts, loadSource, newTranslation } from './loadDocument';
+import { OpenElsewhereError } from './openElsewhereError';
 import type { OpenedFile } from './openedFile';
 import type { OpenOptions } from './openOptions';
 import { OpeningCancelled } from './openingCancelled';
@@ -44,6 +45,10 @@ export function setUpOpening(
   const failure = (error: unknown) => {
     console.error(error);
     const failed = true;
+    if (error instanceof OpenElsewhereError) {
+      parts.report(error.message, failed, error.action);
+      return;
+    }
     parts.report(errorMessage(error), failed);
   };
 

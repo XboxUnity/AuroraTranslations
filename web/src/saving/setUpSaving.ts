@@ -4,6 +4,9 @@ import type { OpenOptions } from '../openOptions';
 import type { PageDocument } from '../pageDocument';
 import type { PageStore } from '../pageStore';
 import { IndexedDbWorkStore } from './indexedDbWorkStore';
+import { errorMessage } from '../errorMessage';
+import { OpenElsewhereError } from '../openElsewhereError';
+import { Handover } from './handover';
 import type { KeeperState } from './keeperState';
 import type { SavedSummary } from './savedSummary';
 import type { SavedWork } from './savedWork';
@@ -105,7 +108,10 @@ export function setUpSaving(
         async () => {
           claimed = await locks.claim(id);
           if (!claimed) {
-            throw new Error(`${name} is already open in another tab. Go on working there, or close that tab first.`);
+            throw new OpenElsewhereError(`${name} is already open in another tab.`, {
+              label: 'Open it here instead',
+              run: () => void takeOver(id, name, change, options),
+            });
           }
           const work = await works.get(id);
           if (work === null) {
@@ -122,6 +128,41 @@ export function setUpSaving(
       }
     }
   };
+
+  /** Opens it here after the tab that has it saved and closed it. */
+  const takeOver = async (...wanted: Parameters<typeof openKept>): Promise<void> => {
+    const [id, name] = wanted;
+    tell(`Saving and closing ${name} in the other tab...`);
+    try {
+      await handover.ask(id);
+    } catch (error) {
+      console.error(error);
+      const failed = true;
+      report(errorMessage(error), failed);
+      return;
+    }
+    await openKept(...wanted);
+  };
+
+  /** Saves and closes the open translation for another tab. Returns why it stays open here, or `null`. */
+  const letGo = async (id: string): Promise<string | null> => {
+    // What is typed while it is written is written too.
+    do {
+      await keeper.flush();
+    } while (keeper.atRisk && !keeper.failed);
+    const open = store.document;
+    if (keeper.failed) {
+      return 'The other tab cannot save its changes in this browser, so the translation stays open there.';
+    }
+    if (open !== null && keeper.id === id) {
+      hooks.leaving();
+      store.close();
+      await keeper.forget();
+      tell(`${workName(open)} is saved. It was closed here because you opened it in another tab.`);
+    }
+    return null;
+  };
+  const handover = new Handover((id) => id === keeper.id && store.document !== null, letGo);
 
   const resume = (summary: SavedSummary) => {
     if (summary.id === keeper.id && store.document !== null) {

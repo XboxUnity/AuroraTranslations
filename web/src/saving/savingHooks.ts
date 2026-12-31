@@ -19,6 +19,8 @@ export interface SavingHooks {
   upgrade: (name: string, load: () => Promise<PageDocument>) => void;
   /** Called with every change of how the work is kept. */
   changed: (state: KeeperState) => void;
+  /** Called before the open translation is closed because another tab opens it. */
+  leaving: () => void;
   /** Called with the kept translations whenever they are listed, newest first. */
   listed: (summaries: SavedSummary[]) => void;
 }

@@ -182,6 +182,53 @@ test('a second tab says that the translation is open and does not overwrite it',
   await expect(row(third, name)).toContainText('from the first tab');
 });
 
+test('a translation in another tab opens here instead, with what was just typed there', async ({ context }) => {
+  const first = await context.newPage();
+  await startWithFakeCore(first);
+  const plain = await first.title();
+  await startNew(first);
+  await setDetail(first, 'Translator', 'Nils');
+  await expect(first).toHaveTitle(/ by Nils, 0\.7$/);
+  await expect(kept(first)).toBeVisible();
+  const second = await context.newPage();
+  await startWithFakeCore(second);
+  await savedList(second).getByRole('button', { name: 'Continue' }).click();
+  const instead = second.getByRole('button', { name: 'Open it here instead' });
+  await expect(instead).toBeVisible(SAID_WITHIN);
+  const name = await translateFirst(first, 'the last words');
+  await instead.click();
+  await expect(row(second, name)).toContainText('the last words');
+  await expect(second).toHaveTitle(/ by Nils, 0\.7$/);
+  await expect(instead).toBeHidden();
+  await expect(first.getByRole('status')).toContainText('closed here because you opened it in another tab');
+  await expect(first.locator('#workspace')).toBeHidden();
+  await expect(first).toHaveTitle(plain);
+  await expect(savedList(second)).toBeHidden();
+});
+
+test('a tab that cannot save keeps its translation, and the other one says why', async ({ context }) => {
+  const first = await context.newPage();
+  await startWithFakeCore(first);
+  await startNew(first);
+  const name = await translateFirst(first, 'ett');
+  await expect(kept(first)).toBeVisible();
+  const second = await context.newPage();
+  await startWithFakeCore(second);
+  await savedList(second).getByRole('button', { name: 'Continue' }).click();
+  const instead = second.getByRole('button', { name: 'Open it here instead' });
+  await expect(instead).toBeVisible(SAID_WITHIN);
+  await first.evaluate(() => {
+    IDBObjectStore.prototype.put = () => {
+      throw new DOMException('full for the test', 'QuotaExceededError');
+    };
+  });
+  await translateFirst(first, 'not saved');
+  await instead.click();
+  await expect(second.getByRole('status')).toContainText('The other tab cannot save its changes');
+  await expect(second.locator('#workspace')).toBeHidden();
+  await expect(row(first, name)).toBeVisible();
+});
+
 for (const failure of ['blocked', 'full'] as const) {
   test(`storage that is ${failure} gives a warning that stays, and work goes on`, async ({ page }) => {
     await page.addInitScript((kind) => {

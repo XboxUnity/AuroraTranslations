@@ -43,6 +43,7 @@ import { downloadFile } from './downloadFile';
 import { sourceZip } from './sourceZip';
 import { PageTitle } from './pageTitle';
 import { Toast } from './toast';
+import type { MessageAction } from './messageAction';
 import { fileBaseName } from './fileBaseName';
 import { flagFinder } from './findFlag';
 import { complete } from './loadDocument';
@@ -73,8 +74,8 @@ export function startApp(root: HTMLElement, core: Core): void {
   };
 
   const toast = new Toast(root);
-  const report = (message: string, failed: boolean) => {
-    toast.show(message, failed);
+  const report = (message: string, failed: boolean, action?: MessageAction) => {
+    toast.show(message, failed, action);
     // What is behind an open panel cannot be read, so the panel says it too.
     for (const copy of root.querySelectorAll('dialog[open] [data-status]')) {
       copy.textContent = message;
@@ -127,6 +128,11 @@ export function startApp(root: HTMLElement, core: Core): void {
       }
       notices.set('other-tab', state.alsoElsewhere);
       screens.idChanged();
+    },
+    leaving: () => {
+      for (const dialog of root.querySelectorAll<HTMLDialogElement>('dialog[open]')) {
+        dialog.close('');
+      }
     },
     listed: (summaries) => topBar.list(summaries, saving.keeper.id, saving.resume),
   });
