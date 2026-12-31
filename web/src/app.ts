@@ -186,11 +186,16 @@ export function startApp(root: HTMLElement, core: Core): void {
     ['#start-help-button', '#start-help-menu'],
     ['#switch-button', '#switch-menu'],
     ['#help-button', '#help-menu'],
-    ['#more-button', '#more-menu'],
     ['#export-button', '#export-menu'],
   ] as const) {
     new Menu(find<HTMLButtonElement>(root, button), find(root, menu));
   }
+  // Going to a problem can show them too, so the menu asks the editor each time it opens.
+  new Menu(find<HTMLButtonElement>(root, '#more-button'), find(root, '#more-menu'), () => {
+    const { editor } = editorSlot;
+    find(root, '#other-values').setAttribute('aria-pressed', String(editor?.showsOtherValues ?? false));
+    find(root, '#empty-texts').setAttribute('aria-pressed', String(editor?.showsEmptyTexts ?? false));
+  });
   setUpHelp(root);
   setUpPaneDivider(workspace, find(root, '#pane-divider'), reportFailure);
   const generalProblems = find(root, '#general-problems');
@@ -206,12 +211,10 @@ export function startApp(root: HTMLElement, core: Core): void {
   };
   find(root, '#details-button').addEventListener('click', openDetails);
   find(root, '#reset-text-size').addEventListener('click', () => editorSlot.editor?.resetTextSize());
-  const otherValues = find(root, '#other-values');
   find(root, '#english-file').addEventListener('click', () => editorSlot.editor?.englishFromFile());
   find(root, '#english-published').addEventListener('click', () => editorSlot.editor?.englishFromPublished());
-  otherValues.addEventListener('click', () => {
-    otherValues.setAttribute('aria-pressed', String(editorSlot.editor?.toggleOtherValues() ?? false));
-  });
+  find(root, '#other-values').addEventListener('click', () => editorSlot.editor?.toggleOtherValues());
+  find(root, '#empty-texts').addEventListener('click', () => editorSlot.editor?.toggleEmptyTexts());
   const settings = new SuggestionSettings(reportFailure);
   const suggestions = new Suggestions({
     store,
@@ -292,7 +295,6 @@ export function startApp(root: HTMLElement, core: Core): void {
       return;
     }
     workspace.dataset.pane = 'list';
-    otherValues.setAttribute('aria-pressed', 'false');
     detailsPanel.close();
     // Once the editor is in place, the translation that was opened is shown.
     queueMicrotask(() => {

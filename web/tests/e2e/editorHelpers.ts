@@ -10,9 +10,10 @@ import { newTranslation } from './starting';
 export async function translatableNames(): Promise<string[]> {
   const english = await englishTexts();
   const showHidden = false;
+  const showEmpty = false;
   const descending = false;
   return new EditorModel({ countedNames, english, texts: english })
-    .rows({ section: null, search: '', only: null, showHidden, sortBy: 'file', descending })
+    .rows({ section: null, search: '', only: null, showHidden, showEmpty, sortBy: 'file', descending })
     .map((row) => row.name);
 }
 

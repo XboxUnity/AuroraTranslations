@@ -19,8 +19,12 @@ export interface EditorHandle {
   englishFromFile: () => void;
   /** Loads the latest published English. */
   englishFromPublished: () => void;
-  /** Also shows the values with nothing to translate, or hides them again. Returns whether shown. */
-  toggleOtherValues: () => boolean;
+  readonly showsOtherValues: boolean;
+  readonly showsEmptyTexts: boolean;
+  /** Also shows the values with nothing to translate, or hides them again. */
+  toggleOtherValues: () => void;
+  /** Also shows the texts that are empty in both languages, or hides them again. */
+  toggleEmptyTexts: () => void;
   /** Shows the list in the size it has at first. */
   resetTextSize: () => void;
   destroy: () => void;

@@ -54,6 +54,7 @@ export const workspaceLayout = `
         <h2>View</h2>
         <button type="button" id="reset-text-size" data-close>Reset the text size of the list <span class="note">Ctrl and the mouse wheel over the list change it</span></button>
         <button type="button" id="other-values" aria-pressed="false" data-close>Show other values <span class="note">Text sizes without a text, and technical values</span></button>
+        <button type="button" id="empty-texts" aria-pressed="false" data-close>Show empty texts <span class="note">Texts that are empty in English and in the translation</span></button>
       </div>
     </div>
     <div class="menu-holder">

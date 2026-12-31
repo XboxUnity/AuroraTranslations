@@ -32,7 +32,10 @@ function setUp() {
       setLanguage: () => {},
       englishFromFile: () => {},
       englishFromPublished: () => {},
-      toggleOtherValues: () => false,
+      showsOtherValues: false,
+      showsEmptyTexts: false,
+      toggleOtherValues: () => {},
+      toggleEmptyTexts: () => {},
       resetTextSize: () => {},
       destroy: () => {
         destroyed += 1;

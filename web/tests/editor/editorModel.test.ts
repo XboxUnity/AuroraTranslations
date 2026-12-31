@@ -26,6 +26,7 @@ const everything: EditorView = {
   search: '',
   only: null,
   showHidden: false,
+  showEmpty: false,
   sortBy: 'file',
   descending: false,
 };
@@ -132,10 +133,27 @@ describe('empty English', () => {
     expect(model.row('A.Empty').nothingToTranslate).toBe(true);
     expect(model.row('A.Space').nothingToTranslate).toBe(true);
     expect(names(model)).toEqual(['A.Word']);
-    expect(names(model, { showHidden: true })).toHaveLength(4);
+    expect(names(model, { showHidden: true })).toEqual(['A.Word']);
+    expect(names(model, { showEmpty: true })).toHaveLength(4);
     expect(model.sections()).toEqual(['A']);
     expect(model.next('A.Word', everything)).toBeNull();
-    expect(model.next('A.Word', { ...everything, showHidden: true })).toBe('A.Other');
+    expect(model.next('A.Word', { ...everything, showEmpty: true })).toBe('A.Other');
+  });
+
+  it('is among the other values when it has a translation, and the credit always', () => {
+    const credit = 'DynamicStrings.IDS_LOCALE_TRANSLATIONBY';
+    const model = new EditorModel({
+      countedNames,
+      english: [
+        ['A.Empty', ''],
+        ['A.Path', ''],
+        [credit, ''],
+      ],
+      texts: [['A.Path', '/games']],
+    });
+    expect(names(model)).toEqual([]);
+    expect(names(model, { showHidden: true })).toEqual(['A.Path', credit]);
+    expect(names(model, { showEmpty: true })).toEqual(['A.Empty']);
   });
 
   it('never matches bulk changes', () => {

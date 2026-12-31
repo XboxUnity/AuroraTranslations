@@ -30,6 +30,7 @@ import { showEnglish, TextHelpPanel } from './textHelpPanel';
 import { changedTextSize, DEFAULT_SIZE, rememberedTextSize } from './textSize';
 import { TranslationCount } from './translationCount';
 import { UpgradeSuggestionPanel } from './upgradeSuggestionPanel';
+import { isEmptyRow } from './editorModel';
 
 const grouped = (count: number) => count.toLocaleString('en-US');
 
@@ -87,8 +88,9 @@ export class EditorPanel implements EditorHandle {
     this.#count = new TranslationCount(context.textStates, () => this.#session);
     this.#count.countAll();
     const showHidden = false;
+    const showEmpty = false;
     const descending = false;
-    this.#view = { section: null, search: '', only: null, showHidden, sortBy: 'file', descending };
+    this.#view = { section: null, search: '', only: null, showHidden, showEmpty, sortBy: 'file', descending };
     this.#list = new RowList({
       list: this.#part('list'),
       spacer: this.#part('spacer'),
@@ -195,12 +197,28 @@ export class EditorPanel implements EditorHandle {
     void this.#loadEnglish('The published English', this.#context.publishedEnglish);
   }
 
-  toggleOtherValues(): boolean {
+  get showsOtherValues(): boolean {
+    return this.#view.showHidden;
+  }
+
+  get showsEmptyTexts(): boolean {
+    return this.#view.showEmpty;
+  }
+
+  toggleOtherValues(): void {
     this.#view.showHidden = !this.#view.showHidden;
+    this.#showOtherRows();
+  }
+
+  toggleEmptyTexts(): void {
+    this.#view.showEmpty = !this.#view.showEmpty;
+    this.#showOtherRows();
+  }
+
+  #showOtherRows(): void {
     this.#showSections();
     // The filters are about what is shown, so theirs is made anew.
     this.#choose(this.#filter);
-    return this.#view.showHidden;
   }
 
   resetTextSize(): void {
@@ -221,10 +239,13 @@ export class EditorPanel implements EditorHandle {
       this.#view.search = '';
       this.#view.only = null;
       this.#filter = 'all';
-      if (this.#session.model.row(name).nothingToTranslate) {
+      const wantedRow = this.#session.model.row(name);
+      if (isEmptyRow(wantedRow)) {
+        this.#view.showEmpty = true;
+      } else if (wantedRow.nothingToTranslate) {
         this.#view.showHidden = true;
-        this.#showSections();
       }
+      this.#showSections();
       this.#showControls();
       this.#refresh();
     }

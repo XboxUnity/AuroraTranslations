@@ -79,6 +79,30 @@ test('counts the rows that are shown, with the other values and without', async 
   expect(await rows()).toBe(await number('todo'));
 });
 
+test('lists the empty texts only when they are asked for', async ({ page }) => {
+  await startNew(page);
+  const rows = async () => Number(await page.getByRole('grid', { name: 'Texts' }).getAttribute('aria-rowcount')) - 1;
+  const count = page.locator('button[data-filter="all"] [data-count]');
+  const toggle = async (setting: string, pressed: boolean) => {
+    await page.getByRole('button', { name: 'More', exact: true }).click();
+    const button = page.locator(setting);
+    await expect(button).toHaveAttribute('aria-pressed', String(pressed));
+    await button.click();
+  };
+  const [on, off] = [true, false];
+  const before = await rows();
+  await toggle('#other-values', off);
+  const withOthers = await rows();
+  await toggle('#empty-texts', off);
+  const everything = await rows();
+  await expect(count).toHaveText(everything.toLocaleString('en-US'));
+  await toggle('#other-values', on);
+  // Each setting shows its own rows.
+  expect((await rows()) - before).toBe(everything - withOthers);
+  await toggle('#empty-texts', on);
+  expect(await rows()).toBe(before);
+});
+
 test('fills the same English, leaves other translations alone, and can be undone', async ({ page }) => {
   const [first, second, third] = await repeatedNames();
   await openWith(page, [

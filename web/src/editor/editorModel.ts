@@ -1,4 +1,5 @@
 import type { CountedNames } from './countedNames';
+import { CREDIT_TEXT } from './creditTextName';
 import type { EditorRow } from './editorRow';
 import type { EditorView } from './editorView';
 import type { EnglishChange } from './englishChange';
@@ -312,6 +313,11 @@ function createRow(
   return { name, section, english, text, finished, nothingToTranslate, isNew };
 }
 
+/** Empty in both languages. The credit is not one of them, since it is for the translator to fill in. */
+export function isEmptyRow(row: EditorRow): boolean {
+  return row.name !== CREDIT_TEXT && (row.english ?? '').trim() === '' && row.text.trim() === '';
+}
+
 /** Whether a row belongs in the view. */
 function matcher(view: EditorView): (row: EditorRow) => boolean {
   const search = view.search.toLowerCase();
@@ -319,7 +325,11 @@ function matcher(view: EditorView): (row: EditorRow) => boolean {
     if ((view.only !== null && !view.only.has(row.name)) || (view.section !== null && row.section !== view.section)) {
       return false;
     }
-    if (!view.showHidden && row.nothingToTranslate) {
+    if (isEmptyRow(row)) {
+      if (!view.showEmpty) {
+        return false;
+      }
+    } else if (row.nothingToTranslate && !view.showHidden) {
       return false;
     }
     return [row.name, row.english ?? '', row.text].some((value) => value.toLowerCase().includes(search));
