@@ -192,9 +192,12 @@ pub(crate) fn broken_percent(text: &str) -> Option<&str> {
             from = start + 2;
             continue;
         }
+        // They are in the order of the text, so this needs no look at all of them.
         let found = whole
-            .iter()
-            .find(|range| range.start == start && !takes_width(&text[range.start..range.end]));
+            .binary_search_by_key(&start, |range| range.start)
+            .ok()
+            .map(|place| &whole[place])
+            .filter(|range| !takes_width(&text[range.start..range.end]));
         if let Some(placeholder) = found {
             from = placeholder.end;
             continue;
