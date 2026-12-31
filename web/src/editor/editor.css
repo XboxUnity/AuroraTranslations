@@ -249,7 +249,8 @@
 }
 /* Wide enough for its number, so that the buttons beside it stay where they are. */
 .wide-button {
-  min-width: 15em;
+  /* The longest label in digits of the font in use, since fonts differ in width. */
+  min-width: calc(22ch + 2em);
   font-variant-numeric: tabular-nums;
 }
 
@@ -725,11 +726,13 @@ dialog.help {
     gap: 6px;
     padding: 8px;
   }
+  /* With a wide font a label takes two lines, which still fit in the button. */
   .editor-foot button {
-    flex: none;
+    flex: 0 1 auto;
+    min-width: 0;
     padding-inline: 10px;
     font-size: 13px;
-    white-space: nowrap;
+    line-height: 1.3;
   }
   /* As high as its text, so that more of what follows is seen. */
   .editor-english {
