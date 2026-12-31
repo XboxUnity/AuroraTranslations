@@ -1,0 +1,258 @@
+<root>
+<data name="DynamicStrings.IDS_LOCALE_ID"><value>it-IT</value></data>
+<data name="DynamicStrings.IDS_LOCALE_TEXT"><value>Italiano</value></data>
+<data name="DynamicStrings.IDS_LOCALE_VERSION"><value>0.01</value></data>
+<data name="DynamicStrings.IDS_LOCALE_TRANSLATIONBY"><value>Traduzione di MatteIta</value></data>
+<data name="DynamicStrings.IDS_VERSION_TEMPLATE"><value>$MAJOR.$MINOR$TYPE r$REV</value></data>
+<data name="DynamicStrings.IDS_VERSION_MISSING"><value>???</value></data>
+<data name="DynamicStrings.IDS_VERSION_ALPHA"><value>Alpha</value></data>
+<data name="DynamicStrings.IDS_VERSION_BETA"><value>Beta</value></data>
+<data name="DynamicStrings.IDS_NETWORK_NOCONNECTION"><value>Rete non disponibile.</value></data>
+<data name="DynamicStrings.IDS_NETWORK_NOTICE_NOCONNECTION"><value>Nessuna connessione di rete trovata.  Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTAVAILABLE_LONG"><value>Non Disponibile</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTAVAILABLE_SHORT"><value>N/D</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTICE_NOTIMPLEMENTED"><value>Non ancora implementato.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTICE_TRYLATER"><value>Si è verificato un errore.  Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_PASSWORDMASK"><value>●</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_START"><value>Avvia</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_BACK"><value>Indietro</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_UP"><value>Sù</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_DOWN"><value>Giù</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_LEFT"><value>Sinistra</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_RIGHT"><value>Destra</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_THUMB_LEFT"><value>Levetta sinistra</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_THUMB_RIGHT"><value>Levetta destra</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_SHOULDER_LEFT"><value>LB</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_SHOULDER_RIGHT"><value>RB</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_A"><value>A</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_B"><value>B</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_X"><value>X</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_Y"><value>Y</value></data>
+<data name="DynamicStrings.IDS_LOADING_STATUS_CACHESKIN"><value>Caricamento Aurora...</value></data>
+<data name="DynamicStrings.IDS_LOADING_STATUS_LOADCONTENT"><value>Caricamento percorsi...</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_TITLE"><value>Eccezione inaspettata</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_PROMPT"><value>Si è verificata un eccezione inaspettata.  Cosa preferisci fare?</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_RESTART"><value>Rilancia Aurora</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_MSDASH"><value>Avvia Metro</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_CONTINUE"><value>Continua</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_EMPTYLIST"><value>Nessun titolo trovato</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_TEMPLATE_SELECTION"><value>%1$d di %2$d</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_IDLE"><value>Inattivo</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_CONTENTSCANNING"><value>Analisi dei percorsi</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_DOWNLOADING"><value>Download di %1$d contenuti</value></data>
+<data name="DynamicStrings.IDS_APPINFO_NETWORK_NOTAVAILABLE"><value>Non disponibile</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_TITLE"><value>Rilancia Aurora</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_PROMPT"><value>Sei sicuro di volere continuare?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_BUTTON_YES"><value>Si</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_BUTTON_NO"><value>No</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_TITLE"><value>Riavvia Xbox360</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_PROMPT"><value>Sei sicuro di volere continuare?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_BUTTON_YES"><value>Si</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_BUTTON_NO"><value>No</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_TITLE"><value>Spegni Xbox360</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_PROMPT"><value>Sei sicuro di volere continuare?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_BUTTON_YES"><value>Si</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_BUTTON_NO"><value>No</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_APIKEY_REQUESTERROR"><value>Si è verificato un errore nell'ottenere la chiave API. Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_APIKEY_INVALIDLENGTH"><value>Attenzione: La chiave API immessa non ha il numero corretto di caratteri.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_UNITYUSERNAME_NOTSET"><value>Lo username Unity non è stato impostato.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_PLUGIN_BUTTON_LOAD"><value>Attiva</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_PLUGIN_BUTTON_UNLOAD"><value>Disattiva</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKDATAPORT_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKDATAPORT_PROMPT"><value>Inserisci porta dati LiNK:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKBROADCASTPORT_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKBROADCASTPORT_PROMPT"><value>Inserisci porta broadcast LiNK:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYUSERNAME_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYUSERNAME_PROMPT"><value>Inserisci username Unity:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYPASSWORD_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYPASSWORD_PROMPT"><value>Inserisci password Unity:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYAPIKEY_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYAPIKEY_PROMPT"><value>Inserisci chiave api Unity:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPUSERNAME_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPUSERNAME_PROMPT"><value>Inserisci username HTTP:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPASSWORD_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPASSWORD_PROMPT"><value>Inserisci password HTTP:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPORT_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPORT_PROMPT"><value>Inserisci porta HTTP:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPUSERNAME_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPUSERNAME_PROMPT"><value>Inserisci username FTP:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPASSWORD_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPASSWORD_PROMPT"><value>Inserisci password FTP:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPORT_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPORT_PROMPT"><value>Inserisci porta FTP:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBUSERNAME_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBUSERNAME_PROMPT"><value>Inserisci username SMB:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBPASSWORD_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBPASSWORD_PROMPT"><value>Inserisci password SMB:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBHOSTNAME_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBHOSTNAME_PROMPT"><value>Inserisci hostname SMB:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBWORKGROUP_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBWORKGROUP_PROMPT"><value>Inserisci workgroup SMB:</value></data>
+<data name="DynamicStrings.IDS_VIEW_OVERSCAN_TEMPLATE"><value>%1$d px</value></data>
+<data name="DynamicStrings.IDS_VIEW_NOTICE_SETTINGSSAVED"><value>Le impostazioni dei filtri sono state salvate correttamente.</value></data>
+<data name="DynamicStrings.IDS_VERIFYLINK_USERNOTSET"><value>Nessuno</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_TITLE_SELECTDIRECTORY"><value>Seleziona cartella</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_TITLE_SELECTFILE"><value>Seleziona file</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_BUTTON_CANCEL"><value>Annulla</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_BUTTON_UPDIRECTORY"><value>Precedente</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_PROMPT"><value>Inserisci nome cartella:</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_DEFAULT"><value>Nuova cartella</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_NOTICE_MANUALSCAN_BUSY"><value>Analisi già in corso.  Riprovare più tardi</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_NOTICE_MANUALSCAN_NONE"><value>Analisi già in corso.  Riprovare più tardi</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_DISCONNECTED"><value>Disconnesso:  </value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCANDEPTH_INFINITE"><value>∞</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_NOTSET"><value>Non impostato</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_TEMPLATE_CUSTOM"><value>Utente [%1$s]</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_KEYBOARD_SCRIPTDATA_TITLE"><value>Riprovare più tardi</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_KEYBOARD_SCRIPTDATA_PROMPT"><value>Inserisci script dati personalizzati:</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SELECTPATH_PROMPT"><value>Seleziona percorso</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_TITLE"><value>Analisi manuale</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_PROMPT"><value>Non ci sono percorsi da analizzare.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_TITLE"><value>Analisi manuale</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_PROMPT"><value>Analisi già in corso.  Riprovare quando sarà terminata.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_TITLE"><value>Elimina percorso</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_PROMPT"><value>L'eliminazione di questo percorso rimuoverà tutto il contenuto presente e non sarà più accessibile fino a quando non verrà riaggiunto.
+
+
+
+Sei sicuro di volere continuare?</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_BUTTON_YES"><value>Si</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_BUTTON_NO"><value>No</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_TITLE"><value>Aggiungi percorso</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_PROMPT"><value>Il percorso che stai cercando di aggiungere esiste già.
+
+
+
+
+
+
+Riprovare inserendo un percorso nuovo.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_TITLE"><value>Elimina percorso</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_PROMPT"><value>Analisi dei percorsi in corso.
+
+
+
+Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_TITLE"><value>Modifica percorso</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_PROMPT"><value>Le modifiche apportate a questo percorso verranno applicate al prossimo avvio.
+
+
+
+
+
+Vuoi riavviare?</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_BUTTON_LATER"><value>Non Ora</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_BUTTON_REBOOT"><value>Riavvia</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_DOWNLOAD"><value>Download</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_CANCEL"><value>Annulla</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_INSTALL"><value>Installa</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_CHECKING"><value>Controllo in corso</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_AVAILABLE"><value>Agg. trovati</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_NOTAVAILABLE"><value>0 aggiornamenti</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_DOWNLOADING"><value>Download in corso</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_EXTRACTING"><value>Estrazione</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_CANCELING"><value>Annullamento</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_READY"><value>Scaricati</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_ERROR"><value>Pronto</value></data>
+<data name="DynamicStrings.IDS_UPDATER_NOTICE_ERROR"><value>L'aggiornamento non è stato scaricato. Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_TITLE"><value>Nuova versione pronta</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_PROMPT"><value>Nuova versione scaricata con successo.
+
+Cosa vorresti fare?</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_BUTTON_UPDATE"><value>Aggiorna</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_BUTTON_WAIT"><value>Aspetta</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_TEMPLATE_RATERS"><value>/ %1$d</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_NOTICE_INVALIDGAME"><value>E' stato selezionato un titolo non valido.  Ritorna alla lista dei titoli e riprova nuovamente.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_BUTTON_HIDEGAME"><value>Nascondi</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_BUTTON_SHOWGAME"><value>Mostra</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_KEYBOARD_RENAME_TITLE"><value>Tastiera Aurora</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_KEYBOARD_RENAME_PROMPT"><value>Inserisci un nuovo titolo:</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_TITLE"><value>Elimina</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_PROMPT"><value>Sei sicuro di volere eliminare %1$s?
+
+
+Il contenuto della cartella '%2$s' verrà eliminato per intero.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_BUTTON_YES"><value>Si</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_BUTTON_NO"><value>No</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_TITLE"><value>Rinnova</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_PROMPT"><value>Il titolo scelto %1$d è in attesa di essere scaricato.
+
+Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_TITLE"><value>Rinnova</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_PROMPT"><value>Rinnovamento delle informazioni/contenuti in corso.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEBROWSER_TEMPLATE_SELECTION"><value>%1$d di %2$d</value></data>
+<data name="DynamicStrings.IDS_PROGRESSUI_TEMPLATE_PROGRESS"><value>%1$d%%</value></data>
+<data name="DynamicStrings.IDS_PROGRESSUI_STATUS_PREPARING"><value>Preparazione procedimento...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_TITLE"><value>Elimina percorso</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CHECKING"><value>Controllo dei contenuti...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_FOUNDCONTENT"><value>Trovati %1$d contenuti</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_REMOVECONTENT"><value>Rimozione:  %1$s</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CANCELED"><value>Eliminazione annullata</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CLEANUP_DATABASE"><value>Pulizia database...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CLEANUP_GAMEDATA"><value>Pulizia dati titolo...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_REMOVEPATH"><value>Rimozione percorsi...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_COMPLETE"><value>Eliminazione completata.</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_TITLE"><value>Elimina aggiornamenti</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_GATHERING"><value>Raccolta informazioni...</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_REMOVING"><value>Rimozione %1$s...</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_COMPLETE"><value>Eliminazione completata.</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_TITLE"><value>Elimina titolo</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_GATHERING"><value>Raccolta informazioni...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVECONTENT"><value>Rimozione:  %1$s</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVEFILE"><value>Eliminazione:  %1$s</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_CLEANUP"><value>Pulizia cartelle...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REFRESHING"><value>Rinnova lista titoli...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVEASSETS"><value>Rimozione risorse...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_COMPLETE"><value>Elinazione completata.</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_TITLE"><value>Avvia titolo</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_GATHERING"><value>Raccolta informazioni...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_VALIDATING"><value>Controllo del tipo di contenuto...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_UPDATING"><value>Aggiornamento ultima data di utilizzo...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_PLUGIN"><value>Configurazione plugin...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_TITLEUPDATES"><value>Applicazione aggiornamenti...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_LAUNCHING"><value>Caricamento titolo...</value></data>
+<data name="DynamicStrings.IDS GAMEUPDATES_TEMPLATE_VERSION"><value>Versione %1$d</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_TEMPLATE_DISPLAY"><value>$VERSIONE ($GRANDEZZA)</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_BUTTON_ENABLE"><value>Abilita</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_BUTTON_DISABLE"><value>Disabilita</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_INSTALLED"><value>Installato</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_TEMPLATE_DISPLAY"><value>$VERSIONE ($GRANDEZZA)</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_INVALIDDEVICE"><value>Periferica non valida</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_BUTTON_DOWNLOAD"><value>Download</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_BUTTON_STOPDOWNLOAD"><value>Annulla</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_TITLE"><value>Elimina aggiornamento</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_PROMPT"><value>Sei sicuro di volere eliminare questo aggiornamento?</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_BUTTON_YES"><value>Si</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_BUTTON_NO"><value>No</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_TITLE"><value>Scarica aggiornamento</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_PROMPT"><value>Questo aggiornamento è gia stato installato.</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_BLANK"><value>[Nessuno]</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_ERROR"><value>!Errore!</value></data>
+<data name="DynamicStrings.IDS_CONTENT_QUICKBOOT_DESCRIPTION"><value>Avvio veloce</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCANNER_NOTICE_INPROGRESS"><value>Analisi contenuto in corso.  Riprovare più tardi.</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_OTHER"><value>Altro</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_ACTIONADVENTURE"><value>Azione &amp; Avventura</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_FAMILY"><value>Famiglia</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_FIGHTING"><value>Combattimento</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_MUSIC"><value>Musica</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_PLATFORMER"><value>Piattaforma</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_RACINGFLYING"><value>Guida &amp; Volo</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_ROLEPLAYING"><value>Giochi di ruolo</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_SHOOTER"><value>Sparatutto</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_SPORTSRECREATION"><value>Sports &amp; Ricreazione</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_STRATEGYSIMULATION"><value>Strategia &amp; Simulazione</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_BOARDCARD"><value>Giochi da tavolo &amp; Carte</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_CLASSICS"><value>Classici</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_PUZZLETRIVIA"><value>Puzzle &amp; Trivia</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_SAVINGTODB"><value>Salvataggio nel database</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_CANCELING"><value>Annullamento Download</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_QUEUED"><value>Coda</value></data>
+</root>

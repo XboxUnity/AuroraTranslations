@@ -1,0 +1,27 @@
+name: Share a translation
+description: Send in a translation made on the translation page
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        On the translation page, choose "Share your translation". It copies your translation as text.
+        Paste that text into the large field below and submit the issue. It is checked automatically,
+        and a comment here says what happens next. To change something, edit this issue until the translation is published. After that, share it again.
+  - type: textarea
+    id: translation
+    attributes:
+      label: Translation
+      description: Paste all of the copied text here, from its first line to its last. If the page gave you a file instead, write "file" here and add the file below.
+      render: text
+    validations:
+      required: true
+  - type: upload
+    id: file
+    attributes:
+      label: Translation file
+      description: Only when the translation is too long to paste. Drop the .txt file from the translation page here.
+    validations:
+      required: false
+      accept: ".txt"

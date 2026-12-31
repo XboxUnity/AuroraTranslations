@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # aurora-lang --version says what tool/Cargo.toml says, so the tag must say the same.
+  tag:
+    name: The tag matches the version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the tag with tool/Cargo.toml
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' tool/Cargo.toml)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is \"$GITHUB_REF_NAME\" but tool/Cargo.toml has version \"$version\", so the tag must be \"v$version\"."
+            exit 1
+          fi
+
+  validate:
+    needs: tag
+    uses: ./.github/workflows/validate.yml
+
+  build:
+    needs: validate
+    name: aurora-lang for ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            run: true
+            # Without this the program needs the Visual C++ runtime installed.
+            rustflags: -C target-feature=+crt-static
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-latest
+            run: true
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            run: true
+          # Built on an arm64 machine, which cannot be relied on to run it.
+          - target: x86_64-apple-darwin
+            os: macos-latest
+            run: false
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No cache: what is released is compiled from the tagged files alone.
+      - uses: ./.github/actions/setup
+        with:
+          targets: ${{ matrix.target }}
+          cache: "false"
+      - name: Build
+        shell: bash
+        env:
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        run: cargo build --manifest-path tool/Cargo.toml --locked --release -p aurora-lang-cli --target "$TARGET"
+      - name: Run it
+        if: matrix.run
+        shell: bash
+        run: tool/target/"$TARGET"/release/aurora-lang --version
+      - name: Pack it
+        shell: bash
+        run: |
+          name="aurora-lang-$GITHUB_REF_NAME-$TARGET"
+          mkdir -p "dist/$name"
+          cp LICENSE "dist/$name/"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp "tool/target/$TARGET/release/aurora-lang.exe" "dist/$name/"
+            (cd dist && 7z a "$name.zip" "$name")
+          else
+            cp "tool/target/$TARGET/release/aurora-lang" "dist/$name/"
+            tar -czf "dist/$name.tar.gz" -C dist "$name"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aurora-lang-${{ matrix.target }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: aurora-lang-*
+          merge-multiple: true
+          path: dist
+      - name: Add the SHA-256 sums
+        working-directory: dist
+        run: sha256sum aurora-lang-* > SHA256SUMS
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

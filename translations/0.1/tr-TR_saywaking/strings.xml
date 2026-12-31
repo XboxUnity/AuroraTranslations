@@ -1,0 +1,258 @@
+<root>
+<data name="DynamicStrings.IDS_LOCALE_ID"><value>TR-TR</value></data>
+<data name="DynamicStrings.IDS_LOCALE_TEXT"><value>Türkçe</value></data>
+<data name="DynamicStrings.IDS_LOCALE_VERSION"><value>0.01</value></data>
+<data name="DynamicStrings.IDS_LOCALE_TRANSLATIONBY"><value>Tercüme eden saywaking</value></data>
+<data name="DynamicStrings.IDS_VERSION_TEMPLATE"><value>$MAJOR.$MINOR$TYPE r$REV</value></data>
+<data name="DynamicStrings.IDS_VERSION_MISSING"><value>???</value></data>
+<data name="DynamicStrings.IDS_VERSION_ALPHA"><value>Alpha</value></data>
+<data name="DynamicStrings.IDS_VERSION_BETA"><value>Beta</value></data>
+<data name="DynamicStrings.IDS_NETWORK_NOCONNECTION"><value>Ağ mevcut değil.</value></data>
+<data name="DynamicStrings.IDS_NETWORK_NOTICE_NOCONNECTION"><value>Hiçbir ağ bağlantısı tespit edilemedi. Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTAVAILABLE_LONG"><value>Mevcut değil</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTAVAILABLE_SHORT"><value>N/A</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTICE_NOTIMPLEMENTED"><value>Henüz uygulanmadı.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTICE_TRYLATER"><value>Bir Hata oluştu. Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_PASSWORDMASK"><value>●</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_START"><value>Start</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_BACK"><value>Back</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_UP"><value>Yukarı</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_DOWN"><value>Aşarı</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_LEFT"><value>Sol</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_RIGHT"><value>Sağ</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_THUMB_LEFT"><value>Sol Stick</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_THUMB_RIGHT"><value>Sağ Stick</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_SHOULDER_LEFT"><value>Sol Shoulder düğmesi</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_SHOULDER_RIGHT"><value>Sağ Shoulder düğmesi</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_A"><value>A</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_B"><value>B</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_X"><value>X</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_Y"><value>Y</value></data>
+<data name="DynamicStrings.IDS_LOADING_STATUS_CACHESKIN"><value>Standart Skin cash'leniyor...</value></data>
+<data name="DynamicStrings.IDS_LOADING_STATUS_LOADCONTENT"><value>Content yükleniyor..</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_TITLE"><value>İşlenmeyen özel durum</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_PROMPT"><value>Bir İşlenmeyen özel durum oluştu. Ne yapman istiyorsun?</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_RESTART"><value>Aurora'yı yeniden başlat</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_MSDASH"><value>Metro'yu başlat</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_CONTINUE"><value>Devam etmeye çalış</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_EMPTYLIST"><value>Hiçbir Title bulunamadı</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_TEMPLATE_SELECTION"><value>%1$d von %2$d</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_IDLE"><value>Boş işleme</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_CONTENTSCANNING"><value>Content için taranıyor</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_DOWNLOADING"><value>%1$d item%2$s indiriliyor</value></data>
+<data name="DynamicStrings.IDS_APPINFO_NETWORK_NOTAVAILABLE"><value>Mevcut değil</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_TITLE"><value>Aurora yeniden başlat</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_PROMPT"><value>Gerçekten devam etmek istiyormusun?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_BUTTON_YES"><value>Event</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_BUTTON_NO"><value>Hayır</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_TITLE"><value>Reboot Xbox 360</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_PROMPT"><value>Gerçekten devam etmek istiyormusun?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_BUTTON_YES"><value>Evet</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_BUTTON_NO"><value>Hayır</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_TITLE"><value>Xbox 360'ı kapat</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_PROMPT"><value>Gerçekten devam etmek istiyormusun?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_BUTTON_YES"><value>Evet</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_BUTTON_NO"><value>Hayır</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_APIKEY_REQUESTERROR"><value>API Keys alımı sırasında bir hata oluştu. Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_APIKEY_INVALIDLENGTH"><value>Dikkat:  Verilen API Key karakterleri doğru sayıda değil.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_UNITYUSERNAME_NOTSET"><value>Unity Kullanıcı Adı verilmedi.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_PLUGIN_BUTTON_LOAD"><value>Yükle</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_PLUGIN_BUTTON_UNLOAD"><value>Boşalt</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKDATAPORT_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKDATAPORT_PROMPT"><value>LiNK Data-Port'u ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKBROADCASTPORT_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKBROADCASTPORT_PROMPT"><value>LiNK Broadcast-Port'u ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYUSERNAME_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYUSERNAME_PROMPT"><value>Unity Kullanıcı Adını ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYPASSWORD_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYPASSWORD_PROMPT"><value>Unity Şifreyi ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYAPIKEY_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYAPIKEY_PROMPT"><value>Unity API Key:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPUSERNAME_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPUSERNAME_PROMPT"><value>HTTP Kullanıcı Adını ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPASSWORD_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPASSWORD_PROMPT"><value>HTTP Şifreyi ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPORT_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPORT_PROMPT"><value>HTTP Port'u ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPUSERNAME_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPUSERNAME_PROMPT"><value>FTP Kullanıcı Adını ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPASSWORD_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPASSWORD_PROMPT"><value>FTP Şifreyi ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPORT_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPORT_PROMPT"><value>FTP Port'u ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBUSERNAME_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBUSERNAME_PROMPT"><value>SMB Kullanıcı Adını ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBPASSWORD_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBPASSWORD_PROMPT"><value>SMB Şifreyi ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBHOSTNAME_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBHOSTNAME_PROMPT"><value>SMB Host-Ismini ver:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBWORKGROUP_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBWORKGROUP_PROMPT"><value>SMB Workgroup'u ver:</value></data>
+<data name="DynamicStrings.IDS_VIEW_OVERSCAN_TEMPLATE"><value>%1$d px</value></data>
+<data name="DynamicStrings.IDS_VIEW_NOTICE_SETTINGSSAVED"><value>Filtre Ayarları başarıyla kaydedildi.</value></data>
+<data name="DynamicStrings.IDS_VERIFYLINK_USERNOTSET"><value>Yok</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_TITLE_SELECTDIRECTORY"><value>Klasör'ü seç</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_TITLE_SELECTFILE"><value>Dosyayı seç</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_BUTTON_CANCEL"><value>Iptal</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_BUTTON_UPDIRECTORY"><value>Klasör yukarı</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_PROMPT"><value>Klasör ismi ver:</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_DEFAULT"><value>Yeni Klasör oluştur</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_NOTICE_MANUALSCAN_BUSY"><value>Tarama şu an meşgul. Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_NOTICE_MANUALSCAN_NONE"><value>Tarama şu an meşgul. Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_DISCONNECTED"><value>Bağlantısız:  </value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCANDEPTH_INFINITE"><value>∞</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_NOTSET"><value>Belirtilmemiş</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_TEMPLATE_CUSTOM"><value>Görenek [%1$s]</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_KEYBOARD_SCRIPTDATA_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_KEYBOARD_SCRIPTDATA_PROMPT"><value>Görenek script data'yı ver:</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SELECTPATH_PROMPT"><value>Yeri seç.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_TITLE"><value>Manuel tara</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_PROMPT"><value>Hiçbir kayıtlı Tarama-Path'ları bulunamadı.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_TITLE"><value>Manuel taranıyor</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_PROMPT"><value>Tarama şu an meşgul. Lütfen Tarama bittikten sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_TITLE"><value>Scan-Path'larını sil</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_PROMPT"><value>Bu Path silinirse ve eğer bu Path tekrar eklenmesse, Path'ın içerikleri bulunamaz hale gelir.
+
+
+
+Gerçekten devam etmek istiyormusun?</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_BUTTON_YES"><value>Evet</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_BUTTON_NO"><value>Hayır</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_TITLE"><value>Scan-Path'ı ekle</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_PROMPT"><value>Bu eklenilecek Path zaten mevcut.
+
+
+
+
+
+
+Lütfen yeni bir Path ile tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_TITLE"><value>Scan-Path'ı sil</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_PROMPT"><value>Tarama şu an meşgul.
+
+
+
+Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_TITLE"><value>Scan-Path'ı düzelt</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_PROMPT"><value>Bu Path'daki değişiklikler bir sonraki Boot ile oluşturulur.
+
+
+
+
+
+Şimdi yeniden başlatmak istiyormusun</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_BUTTON_LATER"><value>Sonra</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_BUTTON_REBOOT"><value>Reboot</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_DOWNLOAD"><value>Download</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_CANCEL"><value>Iptal</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_INSTALL"><value>Yükle</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_CHECKING"><value>Kontrol diliyor</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_AVAILABLE"><value>Updates bulundu</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_NOTAVAILABLE"><value>Updates bulunamadı</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_DOWNLOADING"><value>Indiriliyor</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_EXTRACTING"><value>Özütülüyor</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_CANCELING"><value>Durduruluyor</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_READY"><value>Indirildi</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_ERROR"><value>Hazır</value></data>
+<data name="DynamicStrings.IDS_UPDATER_NOTICE_ERROR"><value>Update Indirmede bir hata oluştu. Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_TITLE"><value>Updater hazır</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_PROMPT"><value>Updater başarıyla indirdi.
+
+Ne yapmak istiyorsun?</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_BUTTON_UPDATE"><value>Güncelleştir</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_BUTTON_WAIT"><value>Bekle</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_TEMPLATE_RATERS"><value>/ %1$d</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_NOTICE_INVALIDGAME"><value>Geçersiz bir Title seçildi. Title-Listesine geri dön ve tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_BUTTON_HIDEGAME"><value>Sakla</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_BUTTON_SHOWGAME"><value>Göster</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_KEYBOARD_RENAME_TITLE"><value>Aurora Keyboard</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_KEYBOARD_RENAME_PROMPT"><value>Yeni bir başlık ayarla:</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_TITLE"><value>Title'e sil.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_PROMPT"><value>Gerçekten şu Title'e silmek istiyor musun: %1$s?
+
+
+ '%2$s' Path'daki tüm dosyalar silinilir.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_BUTTON_YES"><value>Evet</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_BUTTON_NO"><value>Hayır</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_TITLE"><value>Refresh</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_PROMPT"><value>Şu anki Title %1$d Download bekliyor.
+
+Lütfen sonra tekrar dene.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_TITLE"><value>Refresh</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_PROMPT"><value>Title Bilgi ve Asset güncellemeleri için teslim edilmiştir.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEBROWSER_TEMPLATE_SELECTION"><value>%1$d of %2$d</value></data>
+<data name="DynamicStrings.IDS_PROGRESSUI_TEMPLATE_PROGRESS"><value>%1$d%%</value></data>
+<data name="DynamicStrings.IDS_PROGRESSUI_STATUS_PREPARING"><value>Görev hazırlanıyor...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_TITLE"><value>Scan-Path'larını sil</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CHECKING"><value>Content/ Içerik için kontrol ediliyor...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_FOUNDCONTENT"><value>%1$d Content Madde(leri) bulundu</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_REMOVECONTENT"><value>Kaldırılacak:  %1$s</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CANCELED"><value>Silme durduruldu</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CLEANUP_DATABASE"><value>Database temizleniyor...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CLEANUP_GAMEDATA"><value>Title-Data temizleniyor...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_REMOVEPATH"><value>Scan Path'lar Kaldırılıyor...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_COMPLETE"><value>Silme tamamlandı.</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_TITLE"><value>Title Update'i sil</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_GATHERING"><value>Bilgi toplanıyor...</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_REMOVING"><value>Kaldırılacak %1$s...</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_COMPLETE"><value>Silme tamamlandı.</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_TITLE"><value>Title'yi sil</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_GATHERING"><value>Bilgi toplanıyor...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVECONTENT"><value>Kaldırılacak:  %1$s</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVEFILE"><value>Silinecek:  %1$s</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_CLEANUP"><value>Klasörler temizleniyor...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REFRESHING"><value>Titel-Listesi güncelleniyor...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVEASSETS"><value>Asset'ler kaldırılıyor...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_COMPLETE"><value>Silme tamamlandı.</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_TITLE"><value>Title'yi başlat</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_GATHERING"><value>Bilgi toplanıyor...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_VALIDATING"><value>Content türü kontrol ediliyor...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_UPDATING"><value>Son oynanan Tarih güncelleniyor...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_PLUGIN"><value>Plugin yapılandırılıyor...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_TITLEUPDATES"><value>Title-Update'ler oluşturuluyor...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_LAUNCHING"><value>Title başlatılıyor...</value></data>
+<data name="DynamicStrings.IDS GAMEUPDATES_TEMPLATE_VERSION"><value>Version %1$d</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_TEMPLATE_DISPLAY"><value>$VERSION ($SIZE)</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_BUTTON_ENABLE"><value>Etkinleştir</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_BUTTON_DISABLE"><value>Devre Dışı bırak</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_INSTALLED"><value>Yüklendi</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_TEMPLATE_DISPLAY"><value>$VERSION ($SIZE)</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_INVALIDDEVICE"><value>Geçersiz Aygıt</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_BUTTON_DOWNLOAD"><value>Download</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_BUTTON_STOPDOWNLOAD"><value>Iptal</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_TITLE"><value>Title-Update'i sil</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_PROMPT"><value>Gerçekten bu Title-Update'i silmek istiyor musun?</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_BUTTON_YES"><value>Evet</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_BUTTON_NO"><value>Hayır</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_TITLE"><value>Title-Update'i indir</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_PROMPT"><value>Bu Title-Update zaten mevcut.</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_BLANK"><value>[None]</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_ERROR"><value>!Hata!</value></data>
+<data name="DynamicStrings.IDS_CONTENT_QUICKBOOT_DESCRIPTION"><value>Quickboot Launcher</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCANNER_NOTICE_INPROGRESS"><value>Bir Content tarama çalışıyor. Lütfen sonra tekrar dene..</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_OTHER"><value>Diğer</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_ACTIONADVENTURE"><value>Aksiyon &amp; Adventure</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_FAMILY"><value>Ayle</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_FIGHTING"><value>Dövüş Oyunları</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_MUSIC"><value>Müsik</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_PLATFORMER"><value>Platform</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_RACINGFLYING"><value>Yarış- &amp; Uçak Oyunları</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_ROLEPLAYING"><value>Role Play Oyunları</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_SHOOTER"><value>Shooter</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_SPORTSRECREATION"><value>Sipor &amp; Dinleme</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_STRATEGYSIMULATION"><value>Strateji &amp; Simülasyon</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_BOARDCARD"><value>Kart &amp; Masa Oyunları</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_CLASSICS"><value>Klasikler</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_PUZZLETRIVIA"><value>Puzzle &amp; Trivia</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_SAVINGTODB"><value>Database'e kaydediliyor</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_CANCELING"><value>Indirme durduruluyor</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_QUEUED"><value>Açıkta duran</value></data>
+</root>

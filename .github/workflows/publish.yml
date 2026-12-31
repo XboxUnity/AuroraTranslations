@@ -1,0 +1,36 @@
+name: Publish
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploy in order: a newer push waits for the running one instead of racing it.
+concurrency:
+  group: publish-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # The same checks and the same site build as for a pull request.
+  validate:
+    uses: ./.github/workflows/validate.yml
+    with:
+      keep-site: true
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

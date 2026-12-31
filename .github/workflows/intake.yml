@@ -1,0 +1,82 @@
+name: Translation intake
+
+# An issue made with the "Share a translation" form becomes a pull request. Everything in
+# the issue comes from a stranger: the job that reads it can change nothing, and the job
+# that can write runs nothing that comes from it.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions: {}
+
+# One run per issue at a time. A newer one waits, and replaces one that is still waiting,
+# which loses nothing since every run reads the issue as it is then. A "labeled" event that
+# does nothing gets a group of its own, so that it cannot replace a waiting run. The form
+# labels a new issue as its author, which "opened" already covers.
+concurrency:
+  group: intake-${{ github.event.issue.number }}-${{ github.event.action == 'labeled' && (github.event.label.name != 'translation' || github.event.sender.login == github.event.issue.user.login) && github.run_id || 'run' }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: Read and check the translation
+    if: >-
+      contains(github.event.issue.labels.*.name, 'translation') && github.event.issue.state == 'open' &&
+      (github.event.action != 'labeled' ||
+      (github.event.label.name == 'translation' && github.event.sender.login != github.event.issue.user.login))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build aurora-lang
+        run: cargo build --manifest-path tool/Cargo.toml --locked --release -p aurora-lang-cli
+      # The script asks GitHub for the issue's text, so it never reaches a shell.
+      - name: Read the translation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/scripts/intake_read.py --event "$GITHUB_EVENT_PATH" --tool tool/target/release/aurora-lang --output "$RUNNER_TEMP/intake"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: intake
+          path: ${{ runner.temp }}/intake
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Open the pull request
+    needs: read
+    # Also after a read that failed, timed out or was cancelled, to say so on the issue.
+    if: ${{ always() && needs.read.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      # With the history, to see what an earlier run put on the branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: always()
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.read.result == 'success'
+        with:
+          name: intake
+          path: ${{ runner.temp }}/intake
+      - name: Commit it and open or update the pull request
+        if: needs.read.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/scripts/intake_publish.py --event "$GITHUB_EVENT_PATH" --artifact "$RUNNER_TEMP/intake"
+      - name: Say on the issue that something went wrong
+        if: ${{ always() && (failure() || cancelled() || needs.read.result != 'success') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/scripts/intake_publish.py --event "$GITHUB_EVENT_PATH" --failed

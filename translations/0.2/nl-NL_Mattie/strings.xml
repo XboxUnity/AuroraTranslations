@@ -1,0 +1,297 @@
+<root>
+<data name="DynamicStrings.IDS_LOCALE_ID"><value>NL-NL</value></data>
+<data name="DynamicStrings.IDS_LOCALE_TEXT"><value>Nederlands</value></data>
+<data name="DynamicStrings.IDS_LOCALE_VERSION"><value>0.2</value></data>
+<data name="DynamicStrings.IDS_LOCALE_TRANSLATIONBY"><value>Vertaling door Mattie</value></data>
+<data name="DynamicStrings.IDS_VERSION_TEMPLATE"><value>$MAJOR.$MINOR$TYPE r$REV</value></data>
+<data name="DynamicStrings.IDS_VERSION_MISSING"><value>???</value></data>
+<data name="DynamicStrings.IDS_VERSION_ALPHA"><value>Alpha</value></data>
+<data name="DynamicStrings.IDS_VERSION_BETA"><value>Beta</value></data>
+<data name="DynamicStrings.IDS_NETWORK_NOCONNECTION"><value>Netwerk niet beschikbaar.</value></data>
+<data name="DynamicStrings.IDS_NETWORK_NOTICE_NOCONNECTION"><value>Geen netwerkverbinding gedetecteerd...</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTAVAILABLE_LONG"><value>Niet Beschikbaar</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTAVAILABLE_SHORT"><value>N.v.t.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTICE_NOTIMPLEMENTED"><value>Nog niet geïmplementeerd.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_NOTICE_TRYLATER"><value>Er is een fout opgetreden. Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_GENERAL_PASSWORDMASK"><value>●</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_START"><value>Start</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_BACK"><value>Terug</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_UP"><value>Omhoog</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_DOWN"><value>Omlaag</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_LEFT"><value>Links</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_DPAD_RIGHT"><value>Rechts</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_THUMB_LEFT"><value>Linker Stick</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_THUMB_RIGHT"><value>Rechter Stick</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_SHOULDER_LEFT"><value>Linker Bumber</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_SHOULDER_RIGHT"><value>Rechter Bumper</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_A"><value>A</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_B"><value>B</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_X"><value>X</value></data>
+<data name="DynamicStrings.IDS_GENERAL_GAMEPAD_Y"><value>Y</value></data>
+<data name="DynamicStrings.IDS_LOADING_STATUS_CACHESKIN"><value>Standaard skin in geheugen laden...</value></data>
+<data name="DynamicStrings.IDS_LOADING_STATUS_LOADCONTENT"><value>Items laden...</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_TITLE"><value>Niet-verwerkte Uitzondering</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_PROMPT"><value>Er is een niet-verwerkte uitzondering opgetreden.  Wat wilt u doen?</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_RESTART"><value>Aurora Herstarten</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_MSDASH"><value>Metro Starten</value></data>
+<data name="DynamicStrings.IDS_EXCEPTION_MSGBOX_ERROR_BUTTON_CONTINUE"><value>Probeer Door te Gaan</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_EMPTYLIST"><value>Geen Titels Gevonden</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_TEMPLATE_SELECTION"><value>%1$d van %2$d</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_IDLE"><value>Inactief</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_CONTENTSCANNING"><value>Titels zoeken</value></data>
+<data name="DynamicStrings.IDS_APPLICATION_STATUS_DOWNLOADING"><value>%1$d Item%2$s downloaden</value></data>
+<data name="DynamicStrings.IDS_APPINFO_NETWORK_NOTAVAILABLE"><value>Niet Beschikbaar</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_TITLE"><value>Aurora Herstarten</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_PROMPT"><value>Weet u zeker dat u door wilt gaan?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_RESTART_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_TITLE"><value>Xbox360 Rebooten</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_PROMPT"><value>Weet u zeker dat u door wilt gaan?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_REBOOT_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_TITLE"><value>Xbox360 Uitschakelen</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_PROMPT"><value>Weet u zeker dat u door wilt gaan?</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_APPINFO_MSGBOX_SHUTDOWN_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_APIKEY_REQUESTERROR"><value>Fout bij het ophalen van de API Key.  Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_APIKEY_INVALIDLENGTH"><value>Waarschuwing:  De ingevoerde API key heeft niet de juiste lengte.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_NOTICE_UNITYUSERNAME_NOTSET"><value>Geen Unity gebruikersnaam ingesteld.</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_PLUGIN_BUTTON_LOAD"><value>Laden</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_PLUGIN_BUTTON_UNLOAD"><value>Ontladen</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKDATAPORT_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKDATAPORT_PROMPT"><value>Voor LiNK data poort in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKBROADCASTPORT_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_LINKBROADCASTPORT_PROMPT"><value>Voer LiNK uitgaande poort in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYUSERNAME_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYUSERNAME_PROMPT"><value>Voer Unity gebruikersnaam in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYPASSWORD_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYPASSWORD_PROMPT"><value>Voer Unity wachtwoord in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYAPIKEY_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_UNITYAPIKEY_PROMPT"><value>Voer Unity API key in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPUSERNAME_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPUSERNAME_PROMPT"><value>Voer HTTP gebruikersnaam in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPASSWORD_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPASSWORD_PROMPT"><value>Voer HTTP wachtwoord in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPORT_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_HTTPPORT_PROMPT"><value>Voer HTTP poort in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPUSERNAME_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPUSERNAME_PROMPT"><value>Voer FTP gebruikersnaam in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPASSWORD_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPASSWORD_PROMPT"><value>Voer FTP wachtwoord in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPORT_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_FTPPORT_PROMPT"><value>Voer FTP poort in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBUSERNAME_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBUSERNAME_PROMPT"><value>Voer SMB gebruikersnaam in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBPASSWORD_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBPASSWORD_PROMPT"><value>Voer SMB wachtwoord in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBHOSTNAME_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBHOSTNAME_PROMPT"><value>Voer SMB hostnaam in:</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBWORKGROUP_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SETTINGS_KEYBOARD_SMBWORKGROUP_PROMPT"><value>Voer SMB werkgroep in:</value></data>
+<data name="DynamicStrings.IDS_VIEW_OVERSCAN_TEMPLATE"><value>%1$dpx</value></data>
+<data name="DynamicStrings.IDS_VIEW_NOTICE_SETTINGSSAVED"><value>De filter instellingen zijn opgeslagen.</value></data>
+<data name="DynamicStrings.IDS_VERIFYLINK_USERNOTSET"><value>Geen</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_TITLE_SELECTDIRECTORY"><value>Map Selecteren</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_TITLE_SELECTFILE"><value>Bestand Selecteren</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_BUTTON_CANCEL"><value>Annuleren</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_BUTTON_UPDIRECTORY"><value>Map Omhoog</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_PROMPT"><value>Voer map naam in:</value></data>
+<data name="DynamicStrings.IDS_FILEBROWSER_KEYBOARD_CREATEDIR_DEFAULT"><value>Nieuwe Map</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_NOTICE_MANUALSCAN_BUSY"><value>Er is al een zoek opdracht actief.  Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_NOTICE_MANUALSCAN_NONE"><value>Er is al een zoek opdracht actief.  Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_DISCONNECTED"><value>Losgekoppelt:  </value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCANDEPTH_INFINITE"><value>∞</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_NONE"><value>[Geen]</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_NOTSET"><value>Niet Ingesteld</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SCRIPTDATA_TEMPLATE_CUSTOM"><value>Aangepast [%1$s]</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_KEYBOARD_SCRIPTDATA_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_KEYBOARD_SCRIPTDATA_PROMPT"><value>Voer aangepaste script data in:</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_SELECTPATH_PROMPT"><value>Locatie selecteren.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_TITLE"><value>Zoek Opdracht</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_PROMPT"><value>Er zijn nog geen zoek paden.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_NOPATH_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_TITLE"><value>Zoek Opdracht</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_PROMPT"><value>Er is al een zoek opdracht actief.  Probeer het nogmaals wanneer de huidige zoek opdracht voltooid is.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_MANUALSCAN_BUSY_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_TITLE"><value>Zoek Pad Verwijderen</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_PROMPT"><value>Verwijderen van dit zoek pad zal alle gekoppelde titels uit de database verwijderen. Deze zullen niet langer te benaderen zijn tenzij het zoek pad opnieuw wordt toegevoegd.
+
+
+
+Weet u zeker dat u door wilt gaan?</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_DELETE_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_TITLE"><value>Zoek Pad Toevoegen</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_PROMPT"><value>Het pad bestaat al.
+
+
+
+
+
+
+Probeer het nogmaals met een ander pad.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_PATHEXISTS_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_TITLE"><value>Zoek Pad Verwijderen</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_PROMPT"><value>Er is al een zoek opdracht naar titels actief.
+
+
+
+Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_SCANNING_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_TITLE"><value>Zoek Pad Wijzigen</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_PROMPT"><value>Wijzigingen aan dit zoek pad worden bij een volgende keer opstarten toegepast.
+
+
+
+
+
+Wilt u nu herstarten?</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_BUTTON_LATER"><value>Later</value></data>
+<data name="DynamicStrings.IDS_SCANPATH_MSGBOX_EDITPATH_BUTTON_REBOOT"><value>Herstarten</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_DOWNLOAD"><value>Downloaden</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_CANCEL"><value>Annuleren</value></data>
+<data name="DynamicStrings.IDS_UPDATER_BUTTON_INSTALL"><value>Installeren</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_CHECKING"><value>Controleren</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_AVAILABLE"><value>Updates Gevonden</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_NOTAVAILABLE"><value>Geen Updates</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_DOWNLOADING"><value>Downloaden</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_EXTRACTING"><value>Uitpakken</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_CANCELING"><value>Annuleren</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_READY"><value>Gedownload</value></data>
+<data name="DynamicStrings.IDS_UPDATER_STATUS_ERROR"><value>Gereed</value></data>
+<data name="DynamicStrings.IDS_UPDATER_NOTICE_ERROR"><value>Downloaden van update gefaald.  Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_TITLE"><value>Updater Gereed</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_PROMPT"><value>De updater download is gereed.
+
+Wat wilt u doen?</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_BUTTON_UPDATE"><value>Bijwerken</value></data>
+<data name="DynamicStrings.IDS_UPDATER_MSGBOX_UPDATE_BUTTON_WAIT"><value>Wachten</value></data>
+<data name="DynamicStrings.IDS_UPDATER_NOTICE_UPDATE_AVAILABLE"><value>Een nieuwe versie van Aurora is beschikbaar.  Gaarne updaten.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_TEMPLATE_RATERS"><value>/ %1$d</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_NOTICE_INVALIDGAME"><value>Er is een ongeldige titel geselecteerd.  Ga terug naar de lijst en probeer het nogmaals.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_BUTTON_HIDEGAME"><value>Verbergen</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_BUTTON_SHOWGAME"><value>Tonen</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_KEYBOARD_RENAME_TITLE"><value>Aurora Toetsenbord</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_KEYBOARD_RENAME_PROMPT"><value>Voer een nieuwe naam in:</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_TITLE"><value>Titel Verwijderen</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_PROMPT"><value>Weet u zeker dat u %1$s wilt verwijderen?
+
+
+Alles in de map '%2$s' zal worden verwijderd.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_TITLE"><value>Vernieuwen</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_PROMPT"><value>De huidige titel heeft %1$d downloads in de wachtrij.
+
+Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_BUSY_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_TITLE"><value>Vernieuwen</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_PROMPT"><value>Titel in wachtrij geplaatst voor het bijwerken van informatie en media.</value></data>
+<data name="DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_REFRESH_SUCCESS_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEBROWSER_TEMPLATE_SELECTION"><value>%1$d van %2$d</value></data>
+<data name="DynamicStrings.IDS_PROGRESSUI_TEMPLATE_PROGRESS"><value>%1$d%%</value></data>
+<data name="DynamicStrings.IDS_PROGRESSUI_STATUS_PREPARING"><value>Taak voorbereiden...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_TITLE"><value>Zoek Pad Verwijderen</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CHECKING"><value>Items zoeken...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_FOUNDCONTENT"><value>%1$d Item(s) gevonden</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_REMOVECONTENT"><value>Verwijderen:  %1$s</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CANCELED"><value>Verwijderen geannuleerd</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CLEANUP_DATABASE"><value>Database opschonen...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_CLEANUP_GAMEDATA"><value>Titel data opschonen...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_REMOVEPATH"><value>Zoek pad verwijderen...</value></data>
+<data name="DynamicStrings.IDS_PATHDELETER_STATUS_COMPLETE"><value>Verwijderen voltooid.</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_TITLE"><value>Update Verwijderen</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_GATHERING"><value>Informatie verzamelen...</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_REMOVING"><value>%1$s Verwijderen...</value></data>
+<data name="DynamicStrings.IDS_TUDELETER_STATUS_COMPLETE"><value>Verwijderen voltooid.</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_TITLE"><value>Titel Verwijderen</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_GATHERING"><value>Informatie verzamelen...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVECONTENT"><value>Verwijderen:  %1$s</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVEFILE"><value>Verwijderen:  %1$s</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_CLEANUP"><value>Mappen opschonen...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REFRESHING"><value>Lijst met titels verversen...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_REMOVEASSETS"><value>Media verwijderen...</value></data>
+<data name="DynamicStrings.IDS_GAMEDELETER_STATUS_COMPLETE"><value>Verwijderen voltooid.</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_TITLE"><value>Titel Starten</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_GATHERING"><value>Informatie verzamelen...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_VALIDATING"><value>Type controleren...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_UPDATING"><value>Datum 'laatst gespeeld' bijwerken...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_PLUGIN"><value>Plugin configureren...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_TITLEUPDATES"><value>Updates toepassen...</value></data>
+<data name="DynamicStrings.IDS_CONTENTLAUNCHER_STATUS_LAUNCHING"><value>Titel starten...</value></data>
+<data name="DynamicStrings.IDS GAMEUPDATES_TEMPLATE_VERSION"><value>Versie %1$d</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_TEMPLATE_DISPLAY"><value>$VERSION ($SIZE)</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_BUTTON_ENABLE"><value>Activeren</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TULIST_BUTTON_DISABLE"><value>Deactiveren</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_INSTALLED"><value>Geïnstalleerd</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_TEMPLATE_DISPLAY"><value>$VERSION ($SIZE)</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_INVALIDDEVICE"><value>Ongeldig Apparaat</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_BUTTON_DOWNLOAD"><value>Downloaden</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_TUMARKET_BUTTON_STOPDOWNLOAD"><value>Annuleren</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_TITLE"><value>Update Verwijderen</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_PROMPT"><value>Weet u zeker dat u deze update wilt verwijderen?</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DELETE_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_TITLE"><value>Update Downloaden</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_PROMPT"><value>Deze update is all geïnstalleerd.</value></data>
+<data name="DynamicStrings.IDS_GAMEUPDATES_MSGBOX_DOWNLOAD_BUTTON_OK"><value>OK</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_BUTTON_SHOWSECRETS"><value>Toon Geheim</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_BUTTON_HIDESECRETS"><value>Verberg Geheim</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_BUTTON_REFRESH"><value>Vernieuwen</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_EARNED"><value>%1$d van %2$d Verdiend</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_UNLOCKED"><value>%1$d van %2$d Vrijgespeeld</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_SECRET_TITLE"><value>Geheim Achievement</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_SECRET_DESCRIPTION"><value>Speel Door om dit Achievement Vrij te Spelen...</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_SECRET_CRED"><value>--</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_COMPLETION"><value>Completion</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_LEVELING"><value>Leveling</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_UNLOCK"><value>Unlock</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_EVENT"><value>Event</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_TOURNAMENT"><value>Tournament</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_CHECKPOINT"><value>Checkpoint</value></data>
+<data name="DynamicStrings.IDS_GAMEACHIEVEMENT_TYPE_OTHER"><value>Other</value></data>
+<data name="DynamicStrings.IDS_GAMEPREVIEW_BUTTON_PLAYTRAILER"><value>Trailer Afspelen</value></data>
+<data name="DynamicStrings.IDS_GAMEPREVIEW_BUTTON_STOPTRAILER"><value>Trailer Stoppen</value></data>
+<data name="DynamicStrings.IDS_GAMEPREVIEW_LISTCOUNTER"><value>%1$d van %2$d</value></data>
+<data name="DynamicStrings.IDS_GAMEPRVIEW_NOMEMORY"><value>Niet genoeg geheugen beschikbaar om de trailer te laden.</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_BUTTON_LAUNCHROM"><value>Starten</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_BUTTON_DELETEDLC"><value>Verwijderen</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_BUTTON_REFRESH"><value>Vernieuwen</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_MSGBOX_DELETE_TITLE"><value>Uitbreiding Verwijderen</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_MSGBOX_DELETE_PROMPT"><value>Weet u zeker dat u deze uitbreiding wilt verwijderen?</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_MSGBOX_DELETE_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_GAMECONTENT_MSGBOX_DELETE_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_GAMESAVE_BUTTON_DELETE"><value>Verwijderen</value></data>
+<data name="DynamicStrings.IDS_GAMESAVE_BUTTON_REFRESH"><value>Vernieuwen</value></data>
+<data name="DynamicStrings.IDS_GAMESAVE_MSGBOX_DELETE_TITLE"><value>Saved Game Verwijderens</value></data>
+<data name="DynamicStrings.IDS_GAMESAVE_MSGBOX_DELETE_PROMPT"><value>Weet u zeker dat u deze game save wilt verwijderen?</value></data>
+<data name="DynamicStrings.IDS_GAMESAVE_MSGBOX_DELETE_BUTTON_YES"><value>Ja</value></data>
+<data name="DynamicStrings.IDS_GAMESAVE_MSGBOX_DELETE_BUTTON_NO"><value>Nee</value></data>
+<data name="DynamicStrings.IDS_SINGLEFILEDELETER_TITLE"><value>Bestand Verwijderen</value></data>
+<data name="DynamicStrings.IDS_SINGLEFILEDELETER_STATUS_GATHERING"><value>Informatie verzamelen...</value></data>
+<data name="DynamicStrings.IDS_SINGLEFILEDELETER_STATUS_REMOVEFILE"><value>Verwijderen:  %1$s</value></data>
+<data name="DynamicStrings.IDS_SINGLEFILEDELETER_STATUS_COMPLETE"><value>Verwijderen voltooid.</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_BLANK"><value>[Geen]</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_LOADING"><value>Laden...</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCRIPTS_SUBTITLE_ERROR"><value>!Fout!</value></data>
+<data name="DynamicStrings.IDS_CONTENT_QUICKBOOT_DESCRIPTION"><value>Quickboot Launcher</value></data>
+<data name="DynamicStrings.IDS_CONTENT_SCANNER_NOTICE_INPROGRESS"><value>Er is al een zoek opdracht naar titels actief.  Probeer het later nogmaals.</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_OTHER"><value>Anders</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_ACTIONADVENTURE"><value>Actie &amp; Avontuur</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_FAMILY"><value>Familie</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_FIGHTING"><value>Vechten</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_MUSIC"><value>Muziek</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_PLATFORMER"><value>Platform</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_RACINGFLYING"><value>Racen &amp; Vliegen</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_ROLEPLAYING"><value>Role Playing</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_SHOOTER"><value>Shooter</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_SPORTSRECREATION"><value>Sport &amp; Recreatie</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_STRATEGYSIMULATION"><value>Strategie &amp; Simulatie</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_BOARDCARD"><value>Kaart &amp; Bord</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_CLASSICS"><value>Klassiekers</value></data>
+<data name="DynamicStrings.IDS_CONTENT_GENRE_PUZZLETRIVIA"><value>Puzzel &amp; Trivia</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_SAVINGTODB"><value>In Database Opslaan</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_CANCELING"><value>Download Annuleren</value></data>
+<data name="DynamicStrings.IDS_TUMANAGER_STATUS_QUEUED"><value>In Wachtrij</value></data>
+</root>

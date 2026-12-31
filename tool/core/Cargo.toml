@@ -1,0 +1,17 @@
+[package]
+name = "aurora-lang"
+description = "Reads, checks and builds language packs for the Aurora dashboard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64.workspace = true
+indexmap.workspace = true
+miniz_oxide.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true

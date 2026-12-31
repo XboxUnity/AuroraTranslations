@@ -1,0 +1,117 @@
+name: Validate
+
+# Never filter this workflow by path: a required check that does not run blocks the pull
+# request forever.
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      keep-site:
+        description: Keep the built site, ready to be deployed to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the run of the older one.
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rust:
+    name: Rust and translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Check the formatting
+        run: cargo fmt --manifest-path tool/Cargo.toml --all --check
+      - name: Lint
+        run: cargo clippy --manifest-path tool/Cargo.toml --locked --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --manifest-path tool/Cargo.toml --locked --workspace
+      - name: Check every translation
+        run: cargo run --manifest-path tool/Cargo.toml --locked --release -p aurora-lang-cli -- check --all
+
+  web:
+    name: Web unit tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          web: "true"
+      - name: Unit tests
+        run: npm test --prefix web
+      - name: Type check and build
+        run: npm run build --prefix web
+
+  e2e:
+    name: Page in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          web: "true"
+      # The tests use Google Chrome.
+      - name: Install Chrome
+        run: npm exec --prefix web -- playwright install --with-deps chrome
+      - name: Playwright
+        run: npm run e2e --prefix web
+
+  site:
+    name: Whole site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          web: "true"
+      - name: Test the site check
+        run: python3 -B .github/scripts/test_build_site.py
+      - name: Test the intake of translations
+        run: |
+          cargo build --manifest-path tool/Cargo.toml --locked -p aurora-lang-cli
+          python3 -B .github/scripts/test_intake.py
+      - name: Build and check the site
+        run: python3 -B .github/scripts/build_site.py --output dist/site
+      - name: Keep the site for publishing
+        if: inputs.keep-site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+
+  # The one check to require on master.
+  validate:
+    name: validate
+    if: always()
+    needs: [rust, web, e2e, site]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All other jobs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "A job ended with \"$result\", see the failed job."
+              exit 1
+            fi
+          done

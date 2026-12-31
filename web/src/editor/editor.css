@@ -1,0 +1,835 @@
+/* The filters, above the list */
+.editor-tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 20px;
+}
+.editor-search {
+  flex: 1 1 220px;
+}
+.editor-search input {
+  width: 100%;
+  background: var(--bg);
+}
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--raise);
+}
+.segmented button {
+  min-height: 38px;
+  padding: 2px 10px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--pane);
+  box-shadow: 0 0 0 1px var(--control);
+}
+/* Wide enough for the numbers, so that no button moves as they change. */
+.segmented .count {
+  display: inline-block;
+  min-width: 2.8em;
+  color: var(--mute);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.editor-section select {
+  width: 240px;
+}
+/* The choice of sorting stands in for the headings on narrow screens. */
+.editor-sort {
+  display: none;
+}
+/* The headings are inside the scrolling part, so that its scroll bar takes the same room from them
+   as from the rows. */
+.editor-list {
+  grid-area: list;
+  min-height: 0;
+  overflow: hidden auto;
+  background: var(--pane);
+  border-block: 1px solid var(--line);
+  padding-top: var(--general-height, 0px);
+}
+.editor-none {
+  grid-area: list;
+  align-self: start;
+  margin: calc(52px + var(--general-height, 0px)) 20px 20px;
+}
+.editor-head,
+.editor-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 46fr) minmax(0, 47fr) 64px;
+}
+.editor-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--raise);
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+}
+.editor-head [role='columnheader'] {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.editor-row [role='gridcell'] {
+  padding-inline: 8px;
+}
+.editor-head button {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--mute);
+}
+.editor-head button.minor {
+  margin-inline-start: auto;
+  font-weight: 400;
+}
+.editor-head button:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.editor-head button:focus-visible {
+  outline-offset: -3px;
+}
+.editor-head [aria-sort='ascending'] > button:first-child::after {
+  content: '▲' / '';
+  font-size: 0.7em;
+}
+.editor-head [aria-sort='descending'] > button:first-child::after {
+  content: '▼' / '';
+  font-size: 0.7em;
+}
+.editor-spacer {
+  position: relative;
+}
+.editor-row {
+  position: absolute;
+  inset-inline: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+}
+.editor-row [role='gridcell'] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: calc(var(--row-height) - 1px);
+}
+.editor-row .editor-status {
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+}
+.editor-row:hover {
+  background: color-mix(in srgb, var(--ink) 7%, var(--pane));
+}
+.editor-row[aria-selected='true'] {
+  background: var(--sel);
+  box-shadow: inset 4px 0 var(--accent);
+}
+.editor-row[aria-selected='true']:hover {
+  background: var(--sel);
+}
+.editor-translation.untranslated {
+  color: var(--mute);
+}
+.editor-list:focus-visible .editor-row[data-active='true'] {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.editor-done {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: middle;
+  line-height: 1.2;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  background: var(--pane);
+}
+.editor-done[aria-checked='true']::after {
+  content: '✓' / '';
+}
+.editor-row .editor-status:hover .editor-done {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 17%, var(--pane));
+}
+.editor-sign {
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  /* A circle in a row of any height. */
+  line-height: 1.3;
+  vertical-align: middle;
+  margin-inline-end: 4px;
+  border: 1px solid;
+  border-radius: 50%;
+  font-weight: 700;
+  text-align: center;
+}
+.editor-sign.error,
+.editor-problems .error {
+  color: var(--error);
+}
+.editor-sign.warning,
+.editor-problems .warning {
+  color: var(--warn);
+}
+.editor-new {
+  color: var(--mute);
+  font-size: 0.85em;
+}
+/* Under the list */
+.editor-foot,
+.editor-replace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 8px 20px;
+}
+.editor-foot {
+  grid-area: foot;
+}
+.editor-foot .hint {
+  flex: 1 1 120px;
+  font-size: 13px;
+}
+.editor-replace {
+  grid-area: replace;
+  align-items: end;
+  background: var(--raise);
+}
+.editor-replace label {
+  flex: 1 1 200px;
+}
+/* A line of its own that is always there, so that its words move nothing. */
+.editor-replace .hint {
+  flex: 1 0 100%;
+  order: -1;
+  min-height: 1.45em;
+  margin: 0;
+}
+.editor-translation mark,
+.editor-translation ins {
+  border-radius: 3px;
+  background: var(--sel);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.editor-translation del {
+  margin-inline-end: 4px;
+  color: var(--error);
+}
+.editor-replace label.inline {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+.editor-replace textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+/* Wide enough for its number, so that the buttons beside it stay where they are. */
+.wide-button {
+  min-width: 15em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The chosen text */
+.editor-detail {
+  grid-area: detail;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 20px;
+  border-inline-start: 1px solid var(--line);
+  background: var(--pane);
+}
+.editor-first-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 0;
+  font-size: 13px;
+}
+.editor-selected {
+  margin: 0;
+  color: var(--mute);
+}
+.editor-one {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.editor-many {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-many button {
+  min-height: 56px;
+  text-align: start;
+}
+.editor-many .note {
+  display: block;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 400;
+}
+.editor-one-head {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+}
+.editor-name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--mute);
+  font-size: 13px;
+  direction: rtl;
+  text-align: left;
+}
+.editor-state {
+  min-width: 5em;
+  font-size: 13px;
+  text-align: end;
+}
+.editor-back {
+  display: none;
+}
+.editor-label {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+}
+/* A fixed height, so that nothing under it moves from one text to another. */
+.editor-english {
+  flex: none;
+  height: 5.6em;
+  margin: 0;
+  overflow-y: auto;
+  font-size: 19px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+.editor-english mark {
+  padding-inline: 2px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: var(--raise);
+  color: inherit;
+  font-weight: 700;
+}
+.editor-box {
+  flex: none;
+  gap: 2px;
+}
+.editor-box textarea {
+  width: 100%;
+  height: 6.4em;
+  padding: 8px 12px;
+  font-size: 19px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.editor-one-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.editor-one-actions button {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+/* Stands on the buttons and grows upwards, so that the text size keeps its place. */
+.editor-extra {
+  flex: 0 1 auto;
+  min-height: 48px;
+  margin-top: auto;
+  overflow: auto;
+  font-size: 14px;
+}
+.editor-box.unused {
+  visibility: hidden;
+}
+.editor-size {
+  margin-block: 4px 8px;
+}
+.editor-size p {
+  margin: 0 0 4px;
+}
+.editor-size-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.editor-size-row input {
+  width: 5.5em;
+  text-align: center;
+}
+.editor-size-row [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--sel);
+}
+.editor-size-mark {
+  margin-inline-end: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+/* Takes all the height that is left. */
+/* Above the other translation, as high as what it says, up to a point. */
+.editor-before {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 5.5rem;
+  max-height: 35%;
+}
+.editor-before p {
+  margin: 0 0 4px;
+}
+.editor-other {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 5.5rem;
+}
+.editor-other-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.editor-other-head select {
+  min-width: 0;
+  max-width: 70%;
+  min-height: 32px;
+  font-size: 13px;
+}
+.editor-other-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.editor-other-body p {
+  margin: 0 0 4px;
+}
+.editor-other-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.editor-other-text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.editor-other-row button {
+  flex: none;
+}
+.editor-problems {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.editor-bottom {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-same {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.editor-finish {
+  display: flex;
+  gap: 8px;
+}
+.editor-finish button {
+  flex: 1;
+  min-height: 48px;
+}
+.help h3 {
+  margin: 24px 0 4px;
+  font-size: 17px;
+}
+.help-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.help-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--raise);
+}
+.help-card h3 {
+  margin: 0 0 6px;
+}
+.help-card p:last-child,
+.help-card ul {
+  margin-bottom: 0;
+}
+.help-card ul {
+  padding-inline-start: 18px;
+}
+.help-card li + li {
+  margin-top: 4px;
+}
+.help-do {
+  background: var(--sel);
+}
+.help-leave {
+  background: var(--errorbg);
+}
+:is(.help-do h3, .help-leave h3, .help-right, .help-wrong)::before {
+  margin-inline-end: 6px;
+  font-weight: 700;
+}
+/* The empty text after the slash keeps the symbols from being read out: the words say the same. */
+:is(.help-do h3, .help-right)::before {
+  content: '\2713' / '';
+}
+:is(.help-leave h3, .help-wrong)::before {
+  content: '\2715' / '';
+}
+.help-do h3,
+.help-right {
+  color: var(--accent);
+}
+.help-leave h3,
+.help-wrong {
+  color: var(--error);
+}
+.help table {
+  width: 100%;
+  margin-bottom: 12px;
+  border-collapse: collapse;
+}
+.help th,
+.help td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.help th {
+  padding-block: 4px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.help tbody tr:last-child td {
+  border-bottom: 0;
+}
+/* A broken example would look like the mistake with the space. */
+.help td code {
+  white-space: nowrap;
+}
+/* One color and line style for each value, to follow it from the text to what Aurora shows. */
+.editor-first,
+.editor-second {
+  /* The color reaches past the text without moving it, or it would look like a space there. */
+  padding: 1px 2px;
+  margin-inline: -2px;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.editor-first {
+  background: var(--sel);
+  text-decoration-style: solid;
+}
+.editor-second {
+  background: var(--warnbg);
+  text-decoration-style: dashed;
+}
+/* Three columns do not fit a narrow screen unless the examples wrap, between words only. */
+.help .editor-moving td code {
+  white-space: normal;
+}
+.help .editor-moving td span {
+  white-space: nowrap;
+}
+.help .help-example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.help .help-example div:nth-child(n) {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.help-example dt {
+  color: var(--mute);
+  font-size: 13px;
+}
+dialog.help {
+  width: min(780px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+}
+.help-body {
+  padding: 0 20px 20px;
+}
+/* Stays in sight while a long list scrolls under it. */
+.help-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  background: var(--pane);
+  border-bottom: 1px solid var(--line);
+}
+.help-head h2 {
+  margin: 0;
+}
+.help dl {
+  margin: 0;
+}
+.help dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 16px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.help dl div:last-child {
+  border-bottom: 0;
+}
+.help dt {
+  font-weight: 600;
+}
+.help dd {
+  margin: 0;
+}
+
+.editor-dialog textarea {
+  width: 100%;
+  font: inherit;
+  margin-bottom: 8px;
+  background: var(--pane);
+  color: var(--ink);
+  border: 1px solid var(--control);
+}
+.editor-dialog {
+  width: 480px;
+}
+.editor-dialog input[type='checkbox'] {
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+}
+.editor-dialog label.inline {
+  flex-wrap: nowrap;
+  margin-bottom: 12px;
+}
+.editor-names {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+@media (min-width: 701px) {
+  .help .editor-moving td:not(:last-child),
+  .help .editor-moving td:not(:last-child) code {
+    white-space: nowrap;
+  }
+  .help .editor-moving td:not(:last-child) {
+    padding-inline-end: 28px;
+  }
+}
+@media (max-width: 700px) {
+  /* Little room above the list: the filters in one row, the section and the order in another. */
+  .editor-tools {
+    gap: 8px;
+    padding-block: 8px;
+  }
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  .segmented button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 2px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .editor-tools .editor-section,
+  .editor-tools .editor-sort {
+    flex: 1;
+    min-width: 0;
+  }
+  .editor-tools .editor-section select,
+  .editor-tools .editor-sort select {
+    width: 100%;
+    min-width: 0;
+  }
+  .editor-sort {
+    display: block;
+    font-size: 0;
+  }
+  .editor-sort select {
+    font-size: 14px;
+  }
+  .editor-foot {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px;
+  }
+  .editor-foot button {
+    flex: none;
+    padding-inline: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  /* As high as its text, so that more of what follows is seen. */
+  .editor-english {
+    height: auto;
+    min-height: 2.8em;
+    max-height: 30vh;
+  }
+  .help dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-head {
+    display: none;
+  }
+  .editor-row {
+    grid-template-columns: 52px minmax(0, 1fr) 48px;
+    grid-template-rows: 1fr 1fr;
+  }
+  .editor-row [role='gridcell'] {
+    line-height: 1.45;
+  }
+  .editor-row .editor-status,
+  .editor-row .editor-flags {
+    display: flex;
+    grid-row: 1 / 3;
+    align-items: center;
+    justify-content: center;
+  }
+  .editor-row .editor-status {
+    grid-column: 1;
+  }
+  .editor-row .editor-flags {
+    grid-column: 3;
+  }
+  .editor-row .editor-source {
+    grid-area: 1 / 2;
+    align-self: end;
+    color: var(--mute);
+  }
+  .editor-row .editor-translation {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+  .editor-back {
+    display: block;
+    align-self: start;
+  }
+  .editor-foot .hint {
+    display: none;
+  }
+}
+
+/* On a phone the chosen text scrolls under the buttons that act on it. */
+@media (max-width: 700px) {
+  .editor-before {
+    flex: none;
+    max-height: none;
+  }
+  .editor-one {
+    flex: none;
+    min-height: auto;
+  }
+  .editor-other {
+    flex: none;
+    height: 7.5rem;
+  }
+  .editor-bottom {
+    position: sticky;
+    bottom: -12px;
+    margin-top: auto;
+    padding-block: 8px 12px;
+    background: var(--pane);
+  }
+}
+
+/* On a low screen the English, the box and the other translation give up height, so that the button
+   to go on stays in view. All of them scroll. */
+@media (min-width: 701px) and (max-height: 960px) {
+  .editor-english {
+    height: 3em;
+  }
+  .editor-box textarea {
+    height: 5em;
+  }
+}
+
+/* Side by side where there is room, so that the guide fits without scrolling. */
+@media (min-width: 1240px) {
+  #help-guide {
+    width: 1200px;
+    max-width: none;
+  }
+  .help-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 32px;
+  }
+  .help-columns h3 {
+    margin-top: 0;
+  }
+  .help .help-example {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

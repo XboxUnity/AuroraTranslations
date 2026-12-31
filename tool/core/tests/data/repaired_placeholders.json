@@ -1,0 +1,205 @@
+[
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_LOADING_STATUS_TUSCAN",
+    "before": "Durchsuche %s...",
+    "after": "Durchsuche %1$s..."
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_LOADING_STATUS_TUBACKUP",
+    "before": "Lege Backup von %s an...",
+    "after": "Lege Backup von %1$s an..."
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_POPUPLIST_SKIN_MSGBOX_PROMPT",
+    "before": "Bist Du sicher, dass Du %s von %s löschen möchtest?",
+    "after": "Bist Du sicher, dass Du %1$s von %2$s löschen möchtest?"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_POPUPLIST_BACKGROUND_MSGBOX_PROMPT",
+    "before": "Bist Du sicher, dass Du %s löschen möchtest?",
+    "after": "Bist Du sicher, dass Du %1$s löschen möchtest?"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_PROMPT",
+    "before": "Bist Du sicher dass Du %1$s löschen willst?\n\n\n\nAlles im Verzeichnis '%1$s' wird gelöscht!",
+    "after": "Bist Du sicher dass Du %1$s löschen willst?\n\n\n\nAlles im Verzeichnis '%2$s' wird gelöscht!"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_GAMETRAINERS_TEMPLATE_DISCOVERED",
+    "before": "%d Trainer",
+    "after": "%1$d Trainer"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_GAMETRAINERS_TEMPLATE_COMPATIBLE",
+    "before": "%d kompatibel",
+    "after": "%1$d kompatibel"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_GAMETRAINERS_TEMPLATE_CHEATCOUNT",
+    "before": "%1$d (%1$d konfigurierbar)",
+    "after": "%1$d (%2$d konfigurierbar)"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_GAMETRAINERS_TEMPLATE_LIST_CHEATCOUNT",
+    "before": "%1$d Cheat(s) (%1$d konfigurierbar)",
+    "after": "%1$d Cheat(s) (%2$d konfigurierbar)"
+  },
+  {
+    "version": "0.6",
+    "folder": "de-DE_Nachtgarm",
+    "name": "DynamicStrings.IDS_GAMEPREVIEW_LISTCOUNTER",
+    "before": "%1$d von %1$d",
+    "after": "%1$d von %2$d"
+  },
+  {
+    "version": "0.6",
+    "folder": "ko-KR_ZARD",
+    "name": "DynamicStrings.IDS_POPUPLIST_SKIN_MSGBOX_PROMPT",
+    "before": "%s과 %s을 정말로 삭제하시겠습니까?",
+    "after": "%1$s과 %2$s을 정말로 삭제하시겠습니까?"
+  },
+  {
+    "version": "0.6",
+    "folder": "ko-KR_ZARD",
+    "name": "DynamicStrings.IDS_GAMEOPTIONS_TEMPLATE_RATERS",
+    "before": "/ %d",
+    "after": "/ %1$d"
+  },
+  {
+    "version": "0.6",
+    "folder": "ko-KR_ZARD",
+    "name": "DynamicStrings.IDS_FILEMANAGER_MSGBOX_ERROR_GENERAL_PROMPT",
+    "before": "에러가 발생했습니다.\n\n\n에러 코드:  %d",
+    "after": "에러가 발생했습니다.\n\n\n에러 코드:  %1$d"
+  },
+  {
+    "version": "0.6",
+    "folder": "ko-KR_ZARD",
+    "name": "DynamicStrings.IDS_FILEMANAGER_MSGBOX_DELETE_PROMPT",
+    "before": "선택한 파일을 정말로 삭제 하시겠습니까?\n\n\n%d개 아이템 삭제.",
+    "after": "선택한 파일을 정말로 삭제 하시겠습니까?\n\n\n%1$d개 아이템 삭제."
+  },
+  {
+    "version": "0.6",
+    "folder": "ko-KR_ZARD",
+    "name": "DynamicStrings.IDS_FILEMANAGER_MSGBOX_PASTE_PROMPT",
+    "before": "복사나 잘라낸 파일을 붙여 넣기 하시겠습니까?\n모든 항목을 덮어 쓰게됩니다.\n\n\n%d개 아이템 붙여넣기.",
+    "after": "복사나 잘라낸 파일을 붙여 넣기 하시겠습니까?\n모든 항목을 덮어 쓰게됩니다.\n\n\n%1$d개 아이템 붙여넣기."
+  },
+  {
+    "version": "0.6",
+    "folder": "ko-KR_ZARD",
+    "name": "DynamicStrings.IDS_PATHDELETER_STATUS_FOUNDCONTENT",
+    "before": "컨텐츠 아이템 %d개를 발견",
+    "after": "컨텐츠 아이템 %1$d개를 발견"
+  },
+  {
+    "version": "0.6",
+    "folder": "pl-PL_Kolodziejczyk",
+    "name": "DynamicStrings.IDS_PASTEFILEOP_STATUS_MOVING",
+    "before": "Przenoszenie $1$s...",
+    "after": "Przenoszenie %1$s..."
+  },
+  {
+    "version": "0.6",
+    "folder": "tr-TR_Bomlife",
+    "name": "DynamicStrings.IDS_LOADING_STATUS_FOUNDCONTENT",
+    "before": "%d başlık bulundu...",
+    "after": "%1$d başlık bulundu..."
+  },
+  {
+    "version": "0.6",
+    "folder": "tr-TR_Bomlife",
+    "name": "DynamicStrings.IDS_ASSETIMPORTER_STATUS_ASSETCONVERT",
+    "before": "%1$ dönüştürülüyor...",
+    "after": "%1$s dönüştürülüyor..."
+  },
+  {
+    "version": "0.6",
+    "folder": "tr-TR_Bomlife",
+    "name": "DynamicStrings.IDS_PASTEFILEOP_NOTICE_PASTECOMPLETE",
+    "before": "Yapıştırma ortalama %4.2f MB/sn'de başarıyla tamamlandı.",
+    "after": "Yapıştırma ortalama %1$4.2f MB/sn'de başarıyla tamamlandı."
+  },
+  {
+    "version": "0.6",
+    "folder": "tr-TR_Bomlife",
+    "name": "DynamicStrings.IDS_GAMEACHIEVEMENT_EARNED",
+    "before": "%1$d / %1$d kazanıldı",
+    "after": "%1$d / %2$d kazanıldı"
+  },
+  {
+    "version": "0.6",
+    "folder": "tr-TR_Bomlife",
+    "name": "DynamicStrings.IDS_GAMEACHIEVEMENT_UNLOCKED",
+    "before": "%1$d / %1$d bitirildi",
+    "after": "%1$d / %2$d bitirildi"
+  },
+  {
+    "version": "0.6",
+    "folder": "tr-TR_Bomlife",
+    "name": "DynamicStrings.IDS_GAMEPREVIEW_LISTCOUNTER",
+    "before": "%1$d / %1$d",
+    "after": "%1$d / %2$d"
+  },
+  {
+    "version": "0.7",
+    "folder": "hu-HU_Evin",
+    "name": "DynamicStrings.IDS_DELETEFILEOP_STATUS_DELETING",
+    "before": "%1s törlése...",
+    "after": "%1$s törlése..."
+  },
+  {
+    "version": "0.7",
+    "folder": "pl-PL_piterk",
+    "name": "DynamicStrings.IDS_PASTEFILEOP_STATUS_MOVING",
+    "before": "Przenoszenie $1$s...",
+    "after": "Przenoszenie %1$s..."
+  },
+  {
+    "version": "0.7",
+    "folder": "pt-BR_FabricioGodoi",
+    "name": "DynamicStrings.IDS_STORAGEDEVICE_INSERTED",
+    "before": "O seguinte dispositivo foi inserido:\n",
+    "after": "O seguinte dispositivo foi inserido:\n%1$s"
+  },
+  {
+    "version": "0.7",
+    "folder": "sv-SE_Sopor",
+    "name": "DynamicStrings.IDS_GAMEOPTIONS_MSGBOX_DELETE_PROMPT",
+    "before": "Är du säker på att du vill ta bort %s?\n\n\nAllt under '%s' kommer att tas bort.",
+    "after": "Är du säker på att du vill ta bort %1$s?\n\n\nAllt under '%2$s' kommer att tas bort."
+  },
+  {
+    "version": "0.7",
+    "folder": "tr-TR_saywaking",
+    "name": "DynamicStrings.IDS_ASSETIMPORTER_STATUS_ASSETCONVERT",
+    "before": "%1$ dönüştürülüyor...",
+    "after": "%1$s dönüştürülüyor..."
+  },
+  {
+    "version": "0.7",
+    "folder": "tr-TR_saywaking",
+    "name": "DynamicStrings.IDS_PASTEFILEOP_NOTICE_PASTECOMPLETE",
+    "before": "Yapıştırma ortalama %4.2f MB/sn'de başarıyla tamamlandı.",
+    "after": "Yapıştırma ortalama %1$4.2f MB/sn'de başarıyla tamamlandı."
+  }
+]

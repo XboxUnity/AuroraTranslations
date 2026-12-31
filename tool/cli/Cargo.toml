@@ -1,0 +1,17 @@
+[package]
+name = "aurora-lang-cli"
+description = "Command line tool for Aurora language packs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "aurora-lang"
+path = "src/main.rs"
+
+[dependencies]
+aurora-lang.workspace = true
+clap = { version = "4", features = ["derive"] }
+serde.workspace = true
+serde_json.workspace = true
