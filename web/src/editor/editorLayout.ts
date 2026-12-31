@@ -37,11 +37,13 @@ export const editorLayout = `
   <div class="editor-head" data-part="head" role="row" aria-rowindex="1">
     <span role="columnheader" aria-label="Finished"><button type="button" data-sort="file" aria-label="File order">&#10003;</button></span>
     <span role="columnheader"><button type="button" data-sort="english">English</button>
-      <button type="button" class="minor" data-sort="name">Name</button></span>
+      <button type="button" class="minor" data-sort="name">Sort by name</button></span>
     <span role="columnheader"><button type="button" data-sort="text" data-part="text-heading">Translation</button></span>
     <span role="columnheader" aria-label="Notes"></span>
   </div>
-  <div class="editor-spacer" data-part="spacer" role="rowgroup"></div>
+  <div class="editor-rows" data-part="rows" role="presentation" tabindex="-1">
+    <div class="editor-spacer" data-part="spacer" role="rowgroup"></div>
+  </div>
 </div>
 <p class="editor-none" data-part="none" hidden>No texts match.</p>
 <div class="editor-foot">

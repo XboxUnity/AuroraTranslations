@@ -44,14 +44,14 @@ test('a row is chosen though the direction of the language changes during the cl
 test('a redraw keeps the focus and how far the list is scrolled', async ({ page }) => {
   const [first = ''] = await open(page);
   await row(page, first).click();
-  const list = page.locator('[data-part="list"]');
-  await list.evaluate((element) => {
+  const rows = page.locator('[data-part="rows"]');
+  await rows.evaluate((element) => {
     element.scrollTop = 600;
   });
   await expect(row(page, first)).toHaveCount(1);
   await change(page.getByLabel('Language code'), 'he-IL');
-  await expect(list).toBeFocused();
-  expect(await list.evaluate((element) => element.scrollTop)).toBe(600);
+  await expect(page.locator('[data-part="list"]')).toBeFocused();
+  expect(await rows.evaluate((element) => element.scrollTop)).toBe(600);
 });
 
 test('a problem is followed though the list of problems changes during the click', async ({ page }) => {

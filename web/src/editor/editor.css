@@ -48,15 +48,26 @@
 .editor-sort {
   display: none;
 }
-/* The headings are inside the scrolling part, so that its scroll bar takes the same room from them
-   as from the rows. */
+/* Only the rows scroll. The headings keep the same room for a scrollbar, so that the columns line up. */
 .editor-list {
+  display: flex;
+  flex-direction: column;
   grid-area: list;
   min-height: 0;
-  overflow: hidden auto;
+  overflow: hidden;
   background: var(--pane);
   border-block: 1px solid var(--line);
   padding-top: var(--general-height, 0px);
+}
+.editor-rows {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  outline: none;
+}
+.editor-head,
+.editor-rows {
+  scrollbar-gutter: stable;
 }
 .editor-none {
   grid-area: list;
@@ -69,9 +80,8 @@
   grid-template-columns: 52px minmax(0, 46fr) minmax(0, 47fr) 64px;
 }
 .editor-head {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+  flex: none;
+  overflow: hidden;
   background: var(--raise);
   border-bottom: 1px solid var(--line);
   color: var(--mute);
@@ -99,19 +109,30 @@
   margin-inline-start: auto;
   font-weight: 400;
 }
+/* No room for a second button, so the choice of sorting is shown for it. */
+@media (max-width: 800px) {
+  .editor-head button.minor {
+    display: none;
+  }
+  .editor-sort {
+    display: flex;
+  }
+}
 .editor-head button:hover {
   background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .editor-head button:focus-visible {
   outline-offset: -3px;
 }
-.editor-head [aria-sort='ascending'] > button:first-child::after {
+.editor-head [data-direction='ascending']::after {
   content: '▲' / '';
   font-size: 0.7em;
+  margin-inline-start: 4px;
 }
-.editor-head [aria-sort='descending'] > button:first-child::after {
+.editor-head [data-direction='descending']::after {
   content: '▼' / '';
   font-size: 0.7em;
+  margin-inline-start: 4px;
 }
 .editor-spacer {
   position: relative;

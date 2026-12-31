@@ -85,7 +85,7 @@ export class EditorPanel implements EditorHandle {
     this.#list = new RowList({
       list: this.#part('list'),
       spacer: this.#part('spacer'),
-      head: this.#part('head'),
+      rows: this.#part('rows'),
       active: () => this.#selection.active,
       draw: (row, name) => this.#drawRow(row, name),
     });
@@ -538,6 +538,8 @@ export class EditorPanel implements EditorHandle {
         this.#showPane('text');
       }
     });
+    // The part that scrolls takes the focus when it is clicked, but the keys belong to the list.
+    this.#part('rows').addEventListener('focus', () => list.focus({ preventScroll: true }));
     // Shift and click would otherwise mark the text of the rows.
     list.addEventListener('mousedown', (event) => {
       if (event.shiftKey) {
@@ -712,12 +714,19 @@ export class EditorPanel implements EditorHandle {
     }
     this.#part<HTMLSelectElement>('sort').value = `${this.#view.sortBy} ${direction}`;
     const buttons = [...this.#root.querySelectorAll<HTMLButtonElement>('[data-sort]')];
-    // Two of them share a heading, so all are cleared before the sorted one is set.
     for (const button of buttons) {
+      delete button.dataset.direction;
       button.parentElement?.removeAttribute('aria-sort');
+      button.removeAttribute('aria-description');
     }
     for (const button of buttons.filter((button) => button.dataset.sort === this.#view.sortBy)) {
-      button.parentElement?.setAttribute('aria-sort', direction);
+      button.dataset.direction = direction;
+      // The names have no column, so their button tells it instead of the heading it stands in.
+      if (this.#view.sortBy === 'name') {
+        button.setAttribute('aria-description', `Sorted, ${direction}`);
+      } else {
+        button.parentElement?.setAttribute('aria-sort', direction);
+      }
     }
   }
 

@@ -217,7 +217,7 @@ test('gives rows ids from their names and follows the active one', async ({ page
   expect(await activeId()).toBe(await idOf(names[1] ?? ''));
   expect(await idOf(names[1] ?? '')).toContain(names[1]);
   // Scrolled far away, the active row is still there to be pointed at.
-  await list.evaluate((element) => {
+  await page.locator('[data-part="rows"]').evaluate((element) => {
     element.scrollTop = element.scrollHeight;
   });
   await expect(row(page, names.at(-1) ?? '')).toBeVisible();

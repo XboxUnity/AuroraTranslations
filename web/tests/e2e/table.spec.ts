@@ -67,6 +67,48 @@ test('tells screen readers the number of rows, their place and the sorting', asy
   await expect(page.getByLabel('Sort by')).toBeHidden();
 });
 
+test('shows the arrow next to what the list is sorted by', async ({ page }) => {
+  const names = await translatableNames();
+  await startNew(page);
+  const english = grid(page).getByRole('columnheader', { name: 'English' });
+  const byName = english.getByRole('button', { name: 'Sort by name' });
+  await byName.click();
+  await expect(byName).toHaveAttribute('data-direction', 'ascending');
+  await expect(byName).toHaveAccessibleDescription('Sorted, ascending');
+  await expect(grid(page).locator('[data-direction]')).toHaveCount(1);
+  await expect(english).not.toHaveAttribute('aria-sort');
+  await expect(grid(page).locator('.editor-row').first()).toHaveAttribute('data-name', [...names].sort()[0] ?? '');
+  await byName.click();
+  await expect(byName).toHaveAttribute('data-direction', 'descending');
+  await english.getByRole('button', { name: 'English' }).click();
+  await expect(grid(page).locator('[data-direction]')).toHaveText('English');
+  await expect(byName).not.toHaveAttribute('aria-description');
+});
+
+test('sorts by name from the choice of sorting when the column is too narrow for a button', async ({ page }) => {
+  const names = await translatableNames();
+  await page.setViewportSize({ width: 701, height: 800 });
+  await startNew(page);
+  const english = grid(page).getByRole('columnheader', { name: 'English' });
+  await expect(english.getByRole('button', { name: 'Sort by name' })).toBeHidden();
+  await page.getByLabel('Sort by').selectOption({ label: 'Name, A to Z' });
+  await expect(grid(page).locator('.editor-row').first()).toHaveAttribute('data-name', [...names].sort()[0] ?? '');
+  await english.getByRole('button', { name: 'English' }).click();
+  await expect(page.getByLabel('Sort by')).toHaveValue('english ascending');
+});
+
+test('scrolls only the rows, and a click anywhere in them leaves the keys to the list', async ({ page }) => {
+  const names = await translatableNames();
+  await startNew(page);
+  const rows = page.locator('[data-part="rows"]');
+  const head = await page.locator('[data-part="head"]').boundingBox();
+  expect((await rows.boundingBox())?.y).toBeCloseTo((head?.y ?? 0) + (head?.height ?? 0), 0);
+  await row(page, names[0] ?? '').locator('.editor-status').click();
+  await expect(grid(page)).toBeFocused();
+  await rows.focus();
+  await expect(grid(page)).toBeFocused();
+});
+
 test('offers one choice of sorting in place of the headings on a narrow screen', async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 800 });
   await startNew(page);

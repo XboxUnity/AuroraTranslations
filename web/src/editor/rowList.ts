@@ -30,20 +30,19 @@ export class RowList {
 
   constructor(parts: RowListParts) {
     this.#parts = parts;
-    parts.list.addEventListener('scroll', () => {
+    parts.rows.addEventListener('scroll', () => {
       this.#frame ??= requestAnimationFrame(() => {
         this.#frame = null;
         this.draw();
       });
     });
     this.#narrow.addEventListener('change', this.#resized);
-    this.#heights.observe(parts.list);
+    this.#heights.observe(parts.rows);
   }
 
   /** How many whole rows fit, for Page Up and Page Down. */
   get page(): number {
-    const { list, head } = this.#parts;
-    return Math.max(1, Math.floor((list.clientHeight - head.offsetHeight) / this.#rowHeight) - 1);
+    return Math.max(1, Math.floor(this.#parts.rows.clientHeight / this.#rowHeight) - 1);
   }
 
   setTextSize(size: number): void {
@@ -71,10 +70,10 @@ export class RowList {
    * updated in place, so that a redraw does not lose a click on it.
    */
   draw(): void {
-    const { list, spacer, active } = this.#parts;
-    const height = list.clientHeight || FALLBACK_HEIGHT;
-    const first = Math.max(0, Math.floor(list.scrollTop / this.#rowHeight) - OVERSCAN);
-    const end = Math.min(this.#order.length, Math.ceil((list.scrollTop + height) / this.#rowHeight) + OVERSCAN);
+    const { list, rows, spacer, active } = this.#parts;
+    const height = rows.clientHeight || FALLBACK_HEIGHT;
+    const first = Math.max(0, Math.floor(rows.scrollTop / this.#rowHeight) - OVERSCAN);
+    const end = Math.min(this.#order.length, Math.ceil((rows.scrollTop + height) / this.#rowHeight) + OVERSCAN);
     const indexes: number[] = [];
     for (let index = first; index < end; index += 1) {
       indexes.push(index);
@@ -101,19 +100,19 @@ export class RowList {
     }
   }
 
-  /** Scrolls as little as needed to show the row below the headings. */
+  /** Scrolls as little as needed to show the whole row. */
   reveal(name: string): void {
     const index = this.#order.indexOf(name);
     if (index < 0) {
       return;
     }
-    const { list, head } = this.#parts;
+    const { rows } = this.#parts;
     const top = index * this.#rowHeight;
-    const bottom = head.offsetHeight + top + this.#rowHeight;
-    if (top < list.scrollTop) {
-      list.scrollTop = top;
-    } else if (bottom > list.scrollTop + list.clientHeight) {
-      list.scrollTop = bottom - list.clientHeight;
+    const bottom = top + this.#rowHeight;
+    if (top < rows.scrollTop) {
+      rows.scrollTop = top;
+    } else if (bottom > rows.scrollTop + rows.clientHeight) {
+      rows.scrollTop = bottom - rows.clientHeight;
     }
     this.draw();
   }
