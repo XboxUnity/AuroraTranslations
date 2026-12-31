@@ -15,6 +15,6 @@ export interface EditorServices {
   /** Saves the changes in the browser now. */
   save: () => void;
   report: (message: string) => void;
-  progress: (translated: number, texts: number) => void;
+  progress: (total: { translated: number; texts: number; left: number }) => void;
   suggestions: SuggestionService;
 }

@@ -45,6 +45,6 @@ export interface EditorContext {
   report: (message: string) => void;
   /** The other translations that texts can be taken from. */
   suggestions: SuggestionService;
-  /** How much is done, after every change of it. */
-  progress: (translated: number, texts: number) => void;
+  /** How much is done and how much is left to do, after every change of it. */
+  progress: (total: { translated: number; texts: number; left: number }) => void;
 }

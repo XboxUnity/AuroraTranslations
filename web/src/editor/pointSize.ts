@@ -1,3 +1,5 @@
+import { CREDIT_TEXT } from './creditTextName';
+
 /** `X.PointSize` is the size of the text in `X.Text` or in the list of choices `X.ItemsText`. */
 const SIZE_SUFFIX = '.PointSize';
 const OWNER_SUFFIXES = ['.Text', '.ItemsText'];
@@ -57,8 +59,11 @@ export function isPointSize(name: string): boolean {
   return name.endsWith(SIZE_SUFFIX);
 }
 
-/** What a technical value is called, or `null` for a text. */
+/** What a value without an English text is called, or `null` for a text. */
 export function readableName(name: string): string | null {
+  if (name === CREDIT_TEXT) {
+    return 'Who translated it (empty in English)';
+  }
   for (const [suffix, words] of [
     [SIZE_SUFFIX, 'Text size of'],
     [CHARACTERS_SUFFIX, 'Allowed characters of'],

@@ -17,10 +17,10 @@ export async function translatableNames(): Promise<string[]> {
     .map((row) => row.name);
 }
 
-/** The progress line when `done` of the counted texts are translated. */
+/** The progress line when `done` of the counted texts are translated. The credit is left too, but does not count. */
 export async function progressLine(done: number): Promise<string> {
-  const all = (await translatableNames()).length;
-  return `${Math.floor((done * 100) / all)}%, ${(all - done).toLocaleString('en-US')} left`;
+  const listed = (await translatableNames()).length;
+  return `${Math.floor((done * 100) / (listed - 1))}%, ${(listed - done).toLocaleString('en-US')} left`;
 }
 
 export const row = (page: Page, name: string) => page.locator(`.editor-row[data-name="${name}"]`);

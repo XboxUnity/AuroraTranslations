@@ -1,5 +1,6 @@
 import type { TextState } from '../core/textState';
 import type { EditorContext } from '../editorContext';
+import { CREDIT_TEXT } from './creditTextName';
 import type { EditorRow } from './editorRow';
 import type { EditorSession } from './editorSession';
 
@@ -52,10 +53,18 @@ export class TranslationCount {
     return row.finished;
   }
 
-  /** How much of what is to be translated is done, whatever the list shows. */
-  total(): { translated: number; texts: number } {
+  /**
+   * How much of what is to be translated is done, whatever the list shows. `left` also has the
+   * credit until it is done, as the list does, though a translation is complete without it.
+   */
+  total(): { translated: number; texts: number; left: number } {
     const counted = [...this.#states.values()].filter((state) => state.counted);
-    return { translated: counted.filter((state) => state.translated).length, texts: counted.length };
+    const translated = counted.filter((state) => state.translated).length;
+    let left = counted.length - translated;
+    if (this.#states.has(CREDIT_TEXT) && !this.isDone(this.#session().model.row(CREDIT_TEXT))) {
+      left += 1;
+    }
+    return { translated, texts: counted.length, left };
   }
 
   #count(english: [string, string][], strings: [string, string][]): void {

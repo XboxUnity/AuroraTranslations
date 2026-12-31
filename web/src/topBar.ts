@@ -21,11 +21,11 @@ export class TopBar {
     store.subscribe(() => this.#show(store));
   }
 
-  progress(translated: number, texts: number): void {
+  progress({ translated, texts, left: toDo }: { translated: number; texts: number; left: number }): void {
     const meter = find<HTMLProgressElement>(this.#root, '#bar-meter');
     meter.max = Math.max(texts, 1);
     meter.value = translated;
-    const words = `${percentTranslated(translated, texts)}%, ${(texts - translated).toLocaleString('en-US')} left`;
+    const words = `${percentTranslated(translated, texts)}%, ${toDo.toLocaleString('en-US')} left`;
     const left = find(this.#root, '#bar-left');
     // Only written when it changes, or it would be read out again.
     if (left.textContent !== words) {

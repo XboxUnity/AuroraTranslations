@@ -322,14 +322,16 @@ export function isEmptyRow(row: EditorRow): boolean {
 function matcher(view: EditorView): (row: EditorRow) => boolean {
   const search = view.search.toLowerCase();
   return (row) => {
-    if ((view.only !== null && !view.only.has(row.name)) || (view.section !== null && row.section !== view.section)) {
-      return false;
-    }
-    if (isEmptyRow(row)) {
+    if (row.name === CREDIT_TEXT) {
+      // Always listed, though it is empty in English.
+    } else if (isEmptyRow(row)) {
       if (!view.showEmpty) {
         return false;
       }
     } else if (row.nothingToTranslate && !view.showHidden) {
+      return false;
+    }
+    if ((view.only !== null && !view.only.has(row.name)) || (view.section !== null && row.section !== view.section)) {
       return false;
     }
     return [row.name, row.english ?? '', row.text].some((value) => value.toLowerCase().includes(search));

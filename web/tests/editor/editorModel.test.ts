@@ -151,9 +151,9 @@ describe('empty English', () => {
       ],
       texts: [['A.Path', '/games']],
     });
-    expect(names(model)).toEqual([]);
+    expect(names(model)).toEqual([credit]);
     expect(names(model, { showHidden: true })).toEqual(['A.Path', credit]);
-    expect(names(model, { showEmpty: true })).toEqual(['A.Empty']);
+    expect(names(model, { showEmpty: true })).toEqual(['A.Empty', credit]);
   });
 
   it('never matches bulk changes', () => {
@@ -363,12 +363,12 @@ function parseStrings(xml: string): Texts {
 }
 
 describe('the real English file', () => {
-  it('has 1103 of 2633 texts to translate', () => {
+  it('has 1103 of 2633 texts to translate, and the credit', () => {
     const real = parseStrings(englishXml);
     expect(real).toHaveLength(2633);
     const model = new EditorModel({ countedNames, english: real, texts: real });
     expect(model.finishedNames()).toEqual([]);
-    expect(model.rows(everything)).toHaveLength(1103);
+    expect(model.rows(everything)).toHaveLength(1104);
   });
 });
 

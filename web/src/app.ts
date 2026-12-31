@@ -320,7 +320,7 @@ export function startApp(root: HTMLElement, core: Core): void {
     textStates: (english, strings, marked, usual) => core.textStates(english, strings, marked, usual),
     save: () => void saving.saveNow(),
     report: reportProgress,
-    progress: (translated, texts) => topBar.progress(translated, texts),
+    progress: (total) => topBar.progress(total),
   });
   // After the editor, whose finished marks are then in what is kept.
   saving.keeper.watch();

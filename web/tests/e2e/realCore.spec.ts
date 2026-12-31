@@ -198,7 +198,7 @@ test('says that the page is loading, and what to do when it cannot', async ({ pa
 test('everything in a new translation for 0.7 is still to do', async ({ page }) => {
   await openPage(page);
   await newTranslation(page);
-  await expect(page.getByTestId('progress')).toHaveText('0%, 1,103 left');
+  await expect(page.getByTestId('progress')).toHaveText('0%, 1,104 left');
 });
 
 test('the development server starts the real core too', async ({ page }) => {
@@ -319,7 +319,7 @@ test('the zip of the source files opens again with the same texts', async ({ pag
   await choose(page, { name: 'mine.zip', mimeType: 'application/zip', buffer: Buffer.from(zip.bytes) });
   await expect(openedFile(page)).toHaveAttribute('title', 'mine.zip');
   // A file does not tell which of its changed texts are finished, so the two that the language filled in are.
-  await expect(progress).toHaveText('0%, 1,101 left');
+  await expect(progress).toHaveText('0%, 1,102 left');
   const strings = await downloadFrom(page, 'strings.xml');
   const again = await downloadFrom(page, 'Source files (.zip)');
   expect(again.bytes.equals(zip.bytes)).toBe(true);

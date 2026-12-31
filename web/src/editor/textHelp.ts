@@ -1,3 +1,4 @@
+import { CREDIT_TEXT } from './creditTextName';
 import { findPlaceholders } from './findPlaceholders';
 import type { PlaceholderHelp } from './placeholderHelp';
 import type { TextHelpContent } from './textHelpContent';
@@ -8,6 +9,9 @@ const TEXT_CONVERSIONS = 'csCS';
 const WHOLE_NUMBER_CONVERSIONS = 'diouxX';
 const DECIMAL_CONVERSIONS = 'eEfFgGaA';
 
+const CREDIT_NOTE =
+  'Write who made this translation, in your language, such as "Translated by" and your name. Aurora shows it on its About screen. ' +
+  'You can also leave it empty and mark it finished.';
 const PERCENT_NOTE = 'This shows one % sign. Keep both.';
 const LIST_NOTE =
   'This is a list with one choice per line. Translate each line, and keep the same number of lines in the same order.';
@@ -31,6 +35,9 @@ function meaning(placeholder: string): string {
 /** What to tell about the text `name`, whose English is `english`, or `null` when it has none. */
 export function textHelp(name: string, english: string | null): TextHelpContent {
   const help: TextHelpContent = { placeholders: [], notes: [] };
+  if (name === CREDIT_TEXT) {
+    help.notes.push(CREDIT_NOTE);
+  }
   if (english === null || english.trim() === '') {
     return help;
   }

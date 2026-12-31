@@ -12,4 +12,6 @@ export interface SavedSummary {
   /** The texts there is something to translate in, and how many of them are done. */
   texts?: number;
   done?: number;
+  /** How many are left to do, with the credit, which `texts` does not count. */
+  left?: number;
 }

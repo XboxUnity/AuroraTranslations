@@ -39,9 +39,20 @@ export class IndexedDbWorkStore implements WorkStore {
   }
 
   async put(work: SavedWork): Promise<void> {
-    const { id, name, version, savedAt, language, translator, flag, texts, done } = work;
+    const { id, name, version, savedAt, language, translator, flag, texts, done, left } = work;
     await this.#run([SUMMARIES, WORKS], 'readwrite', (transaction) => {
-      transaction.objectStore(SUMMARIES).put({ id, name, version, savedAt, language, translator, flag, texts, done });
+      transaction.objectStore(SUMMARIES).put({
+        id,
+        name,
+        version,
+        savedAt,
+        language,
+        translator,
+        flag,
+        texts,
+        done,
+        left,
+      });
       return transaction.objectStore(WORKS).put(work);
     });
   }

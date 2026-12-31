@@ -30,6 +30,7 @@ import { showEnglish, TextHelpPanel } from './textHelpPanel';
 import { changedTextSize, DEFAULT_SIZE, rememberedTextSize } from './textSize';
 import { TranslationCount } from './translationCount';
 import { UpgradeSuggestionPanel } from './upgradeSuggestionPanel';
+import { CREDIT_TEXT } from './creditTextName';
 import { isEmptyRow } from './editorModel';
 import { showName } from './showName';
 
@@ -311,8 +312,7 @@ export class EditorPanel implements EditorHandle {
   }
 
   #showProgress(): void {
-    const { translated, texts } = this.#count.total();
-    this.#context.progress(translated, texts);
+    this.#context.progress(this.#count.total());
     this.#showCounts();
   }
 
@@ -919,9 +919,9 @@ export class EditorPanel implements EditorHandle {
     return this.#session.model.row(name);
   }
 
-  /** The rows shown that have something to translate. Changes to several at once are about these. */
+  /** The rows shown that are for the translator to do. Changes to several at once are about these. */
   #choosable(): string[] {
-    return this.#order.filter((name) => this.#count.isCounted(name));
+    return this.#order.filter((name) => name === CREDIT_TEXT || this.#count.isCounted(name));
   }
 
   #showState(row: EditorRow | null): void {
@@ -986,7 +986,7 @@ export class EditorPanel implements EditorHandle {
     for (const action of ['reset-one', 'fill', 'same-in', 'next']) {
       this.#button(action).disabled = isSize || (action === 'same-in' && row.english === null);
     }
-    if (isSize) {
+    if (isSize || row.name === CREDIT_TEXT) {
       this.#part('english').textContent = readableName(row.name) ?? row.name;
     }
     this.#showSize();

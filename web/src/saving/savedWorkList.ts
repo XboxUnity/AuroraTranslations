@@ -37,7 +37,7 @@ function facts(summary: SavedSummary): string {
   }
   parts.push(summary.version);
   if (summary.texts !== undefined && summary.done !== undefined) {
-    parts.push(`${(summary.texts - summary.done).toLocaleString('en-US')} left`);
+    parts.push(`${(summary.left ?? summary.texts - summary.done).toLocaleString('en-US')} left`);
   }
   return parts.join(', ');
 }

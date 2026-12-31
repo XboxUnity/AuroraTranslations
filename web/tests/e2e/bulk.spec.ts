@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openWith, progress, row, startNew, textBox, translatableNames } from './editorHelpers';
+import { openWith, progress, progressLine, row, startNew, textBox, translatableNames } from './editorHelpers';
 import { englishTexts } from './files';
 import { startWithFakeCore } from './startWithFakeCore';
 
@@ -101,6 +101,28 @@ test('lists the empty texts only when they are asked for', async ({ page }) => {
   expect((await rows()) - before).toBe(everything - withOthers);
   await toggle('#empty-texts', on);
   expect(await rows()).toBe(before);
+});
+
+test('lists the credit with a note, though a translation is complete without it', async ({ page }) => {
+  await startNew(page);
+  const credit = row(page, 'DynamicStrings.IDS_LOCALE_TRANSLATIONBY');
+  await page.getByRole('searchbox', { name: 'Search', exact: true }).fill('TRANSLATIONBY');
+  await expect(credit).toContainText('Who translated it');
+  await credit.click();
+  await expect(page.getByTestId('text-help')).toContainText('Aurora shows it on its About screen');
+  await expect(progress(page)).toHaveText(await progressLine(0));
+  const todo = page.locator('button[data-filter="todo"] [data-count]');
+  const [, left = ''] = /, ([\d,]+) left/.exec(await progressLine(0)) ?? [];
+  await expect(todo).toHaveText(left);
+  await credit.getByRole('checkbox').click();
+  const [, fewer = ''] = /, ([\d,]+) left/.exec(await progressLine(1)) ?? [];
+  await expect(progress(page)).toHaveText(`0%, ${fewer} left`);
+  await expect(todo).toHaveText(fewer);
+  // The card on the start page has the same number.
+  const card = page.locator('#saved-list');
+  await expect(card).toContainText(`${fewer} left`);
+  await credit.getByRole('checkbox').click();
+  await expect(card).toContainText(`${left} left`);
 });
 
 test('shows the whole name of a text under its state', async ({ page }) => {
