@@ -83,6 +83,13 @@ test('is absent when there is no other translation', async ({ page }) => {
   await expect(panel(page)).toBeHidden();
 });
 
+/** Those of this computer, and wide ones, which take more lines. */
+const LETTERS = ['system-ui', 'Verdana, "DejaVu Sans"'];
+
+async function useLetters(page: Page, letters: string): Promise<void> {
+  await page.addStyleTag({ content: `body { font-family: ${letters}; }` });
+}
+
 test('says that a download failed, and tries again', async ({ page }) => {
   let answer = false;
   const details = { ...(await completeSource()).details, language: 'German', translator: 'saywaking', code: 'de-DE' };
@@ -113,21 +120,24 @@ test('says that a download failed, and tries again', async ({ page }) => {
   await expect(panel(page).getByRole('button', { name: 'Use it' })).toBeVisible();
 });
 
-test('keeps the text box and the button to go on in view at 1280 x 800', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await keepTwo(page);
-  await textBox(page).fill('Geri don');
-  await expect(page.getByTestId('unsaved')).toBeVisible();
-  await expect(panel(page)).toBeVisible();
-  const next = page.locator('[data-action="next"]');
-  for (const part of [textBox(page), next, panel(page)]) {
-    await expect(part).toBeInViewport({ ratio: 1 });
-  }
-  const scrolls = await page
-    .locator('.editor-detail')
-    .evaluate((element) => element.scrollHeight - element.clientHeight);
-  expect(scrolls).toBeLessThanOrEqual(0);
-});
+for (const letters of LETTERS) {
+  test(`keeps the text box and the button to go on in view at 1280 x 800, with letters of ${letters}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await keepTwo(page);
+    await useLetters(page, letters);
+    await textBox(page).fill('Geri don');
+    await expect(page.getByTestId('unsaved')).toBeVisible();
+    await expect(panel(page)).toBeVisible();
+    const next = page.locator('[data-action="next"]');
+    for (const part of [textBox(page), next, panel(page)]) {
+      await expect(part).toBeInViewport({ ratio: 1 });
+    }
+    const scrolls = await page
+      .locator('.editor-detail')
+      .evaluate((element) => element.scrollHeight - element.clientHeight);
+    expect(scrolls).toBeLessThanOrEqual(0);
+  });
+}
 
 test('a published translation in another language is not offered until it is opened', async ({ page }) => {
   const { details } = await completeSource();
@@ -143,20 +153,23 @@ test('a published translation in another language is not offered until it is ope
   await expect(source.locator('optgroup option')).toHaveText(['German by saywaking, 0.7']);
 });
 
-test('the other translation gets the free height, and nothing moves from one text to another', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await keepTwo(page);
-  const size = page.locator('[data-part="size"]');
-  const place = async () => [await panel(page).boundingBox(), await size.boundingBox()].map((box) => Math.round(box?.y ?? 0));
-  const other = await panel(page).boundingBox();
-  const under = await page.locator('.editor-extra').boundingBox();
-  // Only the usual distance between two parts is left.
-  expect((under?.y ?? 0) - (other?.y ?? 0) - (other?.height ?? 0)).toBeLessThanOrEqual(10);
-  const before = await place();
-  for (const name of ['Aurora_FileManager.FileManager.CommandMenu.ItemsText', NAME]) {
-    await page.getByLabel('Search', { exact: true }).fill(name);
-    await row(page, name).click();
-    await expect(size).toBeVisible();
-    expect(await place()).toEqual(before);
-  }
-});
+for (const letters of LETTERS) {
+  test(`the other translation gets the free height, and nothing moves from one text to another, with letters of ${letters}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await keepTwo(page);
+    await useLetters(page, letters);
+    const size = page.locator('[data-part="size"]');
+    const place = async () => [await panel(page).boundingBox(), await size.boundingBox()].map((box) => Math.round(box?.y ?? 0));
+    const other = await panel(page).boundingBox();
+    const under = await page.locator('.editor-extra').boundingBox();
+    // Only the usual distance between two parts is left.
+    expect((under?.y ?? 0) - (other?.y ?? 0) - (other?.height ?? 0)).toBeLessThanOrEqual(10);
+    const before = await place();
+    for (const name of ['Aurora_FileManager.FileManager.CommandMenu.ItemsText', NAME]) {
+      await page.getByLabel('Search', { exact: true }).fill(name);
+      await row(page, name).click();
+      await expect(size).toBeVisible();
+      expect(await place()).toEqual(before);
+    }
+  });
+}

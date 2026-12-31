@@ -331,7 +331,8 @@
   flex: none;
   /* Two lines, which most names fit in, so that little moves from one text to another. */
   min-height: 2.8em;
-  margin: 0;
+  /* The buttons above are high enough to need no distance. */
+  margin: -8px 0 0;
   color: var(--mute);
   font-size: 13px;
   line-height: 1.4;
@@ -353,12 +354,19 @@
 /* A fixed height, so that nothing under it moves from one text to another. */
 .editor-english {
   flex: none;
-  height: 5.6em;
+  /* As many lines as the box below it. */
+  height: 4.2em;
   margin: 0;
   overflow-y: auto;
   font-size: 19px;
   line-height: 1.4;
   white-space: pre-wrap;
+}
+/* In a high window there is room for one more. */
+@media (min-height: 1080px) {
+  .editor-english {
+    height: 5.6em;
+  }
 }
 .editor-english mark {
   padding-inline: 2px;
