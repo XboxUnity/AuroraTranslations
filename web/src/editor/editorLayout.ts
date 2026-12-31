@@ -70,11 +70,11 @@ export const editorLayout = `
   <div class="editor-one" data-part="single" hidden>
     <div class="editor-one-head">
       <button type="button" class="editor-back" data-action="to-list">Back to the list</button>
-      <span class="editor-name" data-part="name"></span>
       <span class="editor-state" data-part="state"></span>
       <button type="button" class="icon" data-action="previous" aria-label="Previous text">${PREVIOUS}</button>
       <button type="button" class="icon" data-action="following" aria-label="Next text">${NEXT}</button>
     </div>
+    <p class="editor-name" data-part="name"></p>
     <h3 class="editor-label">English</h3>
     <p class="editor-english" data-part="english" dir="ltr" tabindex="0"></p>
     <label class="editor-box"><span class="editor-label" data-part="text-label">Translation</span>

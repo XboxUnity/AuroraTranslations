@@ -31,6 +31,7 @@ import { changedTextSize, DEFAULT_SIZE, rememberedTextSize } from './textSize';
 import { TranslationCount } from './translationCount';
 import { UpgradeSuggestionPanel } from './upgradeSuggestionPanel';
 import { isEmptyRow } from './editorModel';
+import { showName } from './showName';
 
 const grouped = (count: number) => count.toLocaleString('en-US');
 
@@ -969,7 +970,7 @@ export class EditorPanel implements EditorHandle {
       this.#boxName = null;
       return;
     }
-    this.#part('name').textContent = row.name;
+    showName(this.#part('name'), row.name);
     showEnglish(this.#part('english'), row.english ?? 'The English file has no text with this name.');
     // The box is only filled anew when it shows something else, which keeps the cursor in place.
     if (this.#boxName !== row.name || box.value !== toTextBox(row.text)) {

@@ -328,19 +328,18 @@
   align-items: center;
 }
 .editor-name {
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  flex: none;
+  /* Two lines, which most names fit in, so that little moves from one text to another. */
+  min-height: 2.8em;
+  margin: 0;
   color: var(--mute);
   font-size: 13px;
-  direction: rtl;
-  text-align: left;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .editor-state {
-  min-width: 5em;
+  flex: 1;
   font-size: 13px;
-  text-align: end;
 }
 .editor-back {
   display: none;

@@ -103,6 +103,18 @@ test('lists the empty texts only when they are asked for', async ({ page }) => {
   expect(await rows()).toBe(before);
 });
 
+test('shows the whole name of a text under its state', async ({ page }) => {
+  await startNew(page);
+  const [name = ''] = (await translatableNames()).sort((a, b) => b.length - a.length);
+  await page.getByRole('searchbox', { name: 'Search', exact: true }).fill(name);
+  await row(page, name).click();
+  const shown = page.locator('[data-part="name"]');
+  await expect(shown).toHaveText(name);
+  expect(await shown.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+  const state = await page.locator('[data-part="state"]').boundingBox();
+  expect((await shown.boundingBox())?.y).toBeGreaterThanOrEqual((state?.y ?? 0) + (state?.height ?? 0));
+});
+
 test('fills the same English, leaves other translations alone, and can be undone', async ({ page }) => {
   const [first, second, third] = await repeatedNames();
   await openWith(page, [
