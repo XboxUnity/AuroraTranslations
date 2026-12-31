@@ -71,6 +71,15 @@ jobs:
         run: npm exec --prefix web -- playwright install --with-deps chrome
       - name: Playwright
         run: npm run e2e --prefix web
+      - name: Keep the recordings of failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: failed-browser-tests
+          path: |
+            web/test-results
+            !web/test-results/site-with-packs-*/**
+          retention-days: 7
 
   site:
     name: Whole site
