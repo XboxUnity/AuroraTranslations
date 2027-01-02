@@ -1,10 +1,10 @@
+import { SCRIPTS_PAGE } from '../scriptsPage';
 import { hasDownloader, hasPacks } from '../versions';
 import type { PublishedTranslation } from './publishedTranslation';
 
 const PACK_STEPS =
   'Download a translation below and copy the file, with a USB stick or FTP, to Media\\Locales in the folder ' +
   'Aurora is in on your console. Then in Aurora open Settings, choose Language and pick it there, and restart Aurora.';
-const DOWNLOADER = ' On the console, the Language Pack Downloader script can fetch it for you instead.';
 const ZIP_STEPS =
   'Download a translation below. It is a .zip file: unpack it in the folder Aurora is in on your console, so ' +
   'that its Media folder joins the one there, and restart Aurora. Aurora shows the translation only when the ' +
@@ -43,11 +43,14 @@ function steps(version: string): HTMLElement {
   if (!hasPacks(version)) {
     return line('p', 'hint', ZIP_STEPS);
   }
-  let text = PACK_STEPS;
+  const text = line('p', 'hint', PACK_STEPS);
   if (hasDownloader(version)) {
-    text += DOWNLOADER;
+    const script = document.createElement('a');
+    script.href = SCRIPTS_PAGE;
+    script.textContent = 'Language Pack Downloader';
+    text.append(' On the console, the ', script, ' script can fetch it for you instead.');
   }
-  return line('p', 'hint', text);
+  return text;
 }
 
 /**

@@ -3,6 +3,7 @@ import { row, startNew, textBox, translatableNames } from './editorHelpers';
 import { startWithFakeCore } from './startWithFakeCore';
 import { setDetail } from './details';
 import { downloadFrom } from './files';
+import { SCRIPTS_PAGE } from '../../src/scriptsPage';
 
 test('the back button leads to the start and keeps the work', async ({ page }) => {
   const [first = ''] = await translatableNames();
@@ -67,4 +68,15 @@ test('deleting the open translation closes it', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Your translations' })).toBeHidden();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Your translations' })).toBeHidden();
+});
+
+test('the start links to the other Aurora site and marks this one', async ({ page }) => {
+  await startWithFakeCore(page);
+  const sites = page.getByRole('navigation', { name: 'Aurora sites' });
+  await expect(sites.getByRole('link', { name: 'Scripts' })).toHaveAttribute('href', SCRIPTS_PAGE);
+  await expect(sites.getByText('Translations')).toHaveAttribute('aria-current', 'page');
+  // On a phone the links stay on one line.
+  const wide = await sites.boundingBox();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect((await sites.boundingBox())?.height).toBe(wide?.height);
 });
