@@ -6,26 +6,38 @@ import { startWithFakeCore } from './startWithFakeCore';
 import { newTranslation } from './starting';
 import { closeDetails, openDetails, setDetail } from './details';
 
-const SLOW_MS = 800;
-// Long enough after the slow work has ended for a wrong result to have shown.
-const SETTLE_MS = SLOW_MS * 2;
+// Long enough after the held back work has ended for a wrong result to have shown.
+const SETTLE_MS = 800;
 
-async function slowEnglish(page: Page, version: string) {
+/** Holds back the English texts of `version` until the function returned is called. */
+async function holdEnglish(page: Page, version: string): Promise<() => void> {
+  let release = () => {};
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
   await page.route(`**/${version}/EN-US.xml`, async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, SLOW_MS));
+    await released;
     await route.continue();
   });
+  return release;
 }
 
-/** Makes reading any own image slow. */
-async function slowImages(page: Page) {
-  await page.addInitScript((delay) => {
+/** Holds back the reading of any own image until the function returned is called. */
+async function holdImages(page: Page): Promise<() => Promise<void>> {
+  await page.addInitScript(() => {
     const read = window.createImageBitmap.bind(window);
+    const released = new Promise<void>((resolve) => {
+      window.addEventListener('release-images', () => resolve(), { once: true });
+    });
     window.createImageBitmap = async (image: ImageBitmapSource) => {
-      await new Promise((resolve) => setTimeout(resolve, delay));
+      await released;
       return read(image);
     };
-  }, SLOW_MS);
+  });
+  return () =>
+    page.evaluate(() => {
+      window.dispatchEvent(new Event('release-images'));
+    });
 }
 
 async function ownImage(page: Page) {
@@ -43,20 +55,23 @@ async function start(page: Page, version: string) {
 }
 
 test('a slow load does not replace what was opened after it', async ({ page }) => {
-  await slowEnglish(page, '0.6');
+  const releaseEnglish = await holdEnglish(page, '0.6');
   await startWithFakeCore(page);
   await start(page, '0.6');
   await start(page, '0.7');
+  await expect(page.locator('#details input[name="version"]')).toHaveValue('0.7');
+  releaseEnglish();
   await page.waitForTimeout(SETTLE_MS);
   await expect(page.locator('#details input[name="version"]')).toHaveValue('0.7');
 });
 
 test('a broken file does not cancel a load that is still running', async ({ page }) => {
-  await slowEnglish(page, '0.6');
+  const releaseEnglish = await holdEnglish(page, '0.6');
   await startWithFakeCore(page);
   await start(page, '0.6');
   await choose(page, textFile('broken.xzp', 'rubbish'));
   await expect(page.getByRole('status')).toContainText('broken.xzp');
+  releaseEnglish();
   await expect(page.locator('#details input[name="version"]')).toHaveValue('0.6');
 });
 
@@ -72,7 +87,7 @@ test('a broken file leaves the open question working', async ({ page }) => {
 });
 
 test('a slow own image does not replace a flag chosen after it', async ({ page }) => {
-  await slowImages(page);
+  const releaseImages = await holdImages(page);
   await startWithFakeCore(page);
   await start(page, '0.7');
   await openDetails(page);
@@ -81,13 +96,14 @@ test('a slow own image does not replace a flag chosen after it', async ({ page }
   await expect(page.getByAltText('Chosen flag')).toBeVisible();
   await closeDetails(page);
   const before = await downloadFrom(page, 'flag.png');
+  await releaseImages();
   await page.waitForTimeout(SETTLE_MS);
   const after = await downloadFrom(page, 'flag.png');
   expect(after.bytes.equals(before.bytes)).toBeTruthy();
 });
 
 test('a slow own image is not put on the next translation', async ({ page }) => {
-  await slowImages(page);
+  const releaseImages = await holdImages(page);
   await startWithFakeCore(page);
   await start(page, '0.7');
   await openDetails(page);
@@ -95,7 +111,11 @@ test('a slow own image is not put on the next translation', async ({ page }) => 
   await closeDetails(page);
   await start(page, '0.6');
   await expect(page.locator('#details input[name="version"]')).toHaveValue('0.6');
+  await releaseImages();
   await page.waitForTimeout(SETTLE_MS);
+  // The flag is only ever visible in the details.
+  await openDetails(page);
+  await expect(page.getByLabel('Or use your own image')).toBeVisible();
   await expect(page.getByAltText('Chosen flag')).toBeHidden();
 });
 
