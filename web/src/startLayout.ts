@@ -1,9 +1,15 @@
+import { SCRIPTS_PAGE } from './scriptsPage';
+
 /** The markup of the start screen, where a translation is chosen. It holds no text from any file. */
 export const startLayout = `
 <div id="start" class="page" tabindex="-1">
 <div class="start-inner">
   <header class="start-head">
     <h1>Aurora Translations</h1>
+    <nav class="sites" aria-label="Aurora sites">
+      <a href="${SCRIPTS_PAGE}">Scripts</a>
+      <a aria-current="page">Translations</a>
+    </nav>
     <div class="menu-holder">
       <button type="button" id="start-help-button">Help</button>
       <div class="menu" id="start-help-menu" role="group" aria-label="Help">

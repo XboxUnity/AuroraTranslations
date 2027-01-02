@@ -327,7 +327,29 @@ details[open] > summary::before {
   padding-block: 20px;
 }
 .start-head h1 {
-  flex: 1;
+  white-space: nowrap;
+}
+/* The Aurora Scripts page has the same links in the same place. */
+.sites {
+  display: flex;
+  flex: 1 0 auto;
+  gap: 20px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.sites a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sites a[href]:hover {
+  text-decoration: underline;
+}
+.sites [aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px var(--link);
 }
 #start main {
   display: flex;
@@ -1035,6 +1057,18 @@ dialog#share {
   top: 0;
   z-index: 2;
   background: var(--bg);
+}
+@media (max-width: 600px) {
+  /* The name and the buttons share the first row, and the links to the sites have the second. */
+  .start-head h1 {
+    flex: 1;
+    white-space: normal;
+  }
+  .sites {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
 }
 @media (max-width: 700px) {
   /* The name has the first row to itself and the buttons beside it; a long line of it is cut
