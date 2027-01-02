@@ -36,7 +36,7 @@ export const startLayout = `
     <section class="start-more" aria-label="Other ways to start">
       <div class="start-box">
         <div>
-          <h2>Your language is not in the list?</h2>
+          <h2>Is your language missing?</h2>
           <p class="hint">Start from the English texts.</p>
         </div>
         <button type="button" id="start-new">Start a new one</button>
